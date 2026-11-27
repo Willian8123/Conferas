@@ -17,7 +17,7 @@
   <div id="tela">
     <div class="ico">🚨</div>
     <h1>Novo alerta</h1>
-    <p class="sub">Preencha os dados e anexe as evidências. Ao enviar, o e-mail abre pronto no seu aparelho, com a fábrica, o pessoal em cópia e as fotos.</p>
+    <p class="sub">Preencha os dados e anexe as evidências.</p>
 
 
     <div class="sec">Fábrica</div>
@@ -74,12 +74,12 @@
     <div id="boxOutlook" class="hidden">
       <div class="callout yellow"><p><b>Falta um passo:</b> o e-mail só sai quando você tocar em <b>Enviar</b> no app de e-mail do aparelho.</p></div>
       <div class="row" style="justify-content:center;flex-direction:column;align-items:stretch">
-        <button class="btn primary big hidden" type="button" id="compFotos">📎 Anexar fotos (já copia o Para)</button>
-        <a class="btn big" id="abrirMail" href="#">📧 Abrir e-mail (fotos em link)</a>
+        <button class="btn big hidden" type="button" id="compFotos">📎 Compartilhar já com as fotos (já copia o Para)</button>
+        <a class="btn primary big" id="abrirMail" href="#">📧 Abrir e-mail pronto</a>
         <button class="btn" type="button" id="copiarCc">📋 Copiar Cc</button>
         <button class="btn" type="button" id="copiar">📋 Copiar texto do e-mail</button>
       </div>
-      <p class="sub" id="dicaAnexar" style="font-size:13px;margin-top:10px">Com <b>Anexar fotos</b>: cole o Para (já copiado), envie, e depois volte aqui para copiar o Cc se precisar. Com <b>Abrir e-mail</b> os endereços já vêm preenchidos.</p>
+      <p class="sub" id="dicaAnexar" style="font-size:13px;margin-top:10px"><b>Abrir e-mail pronto</b> já traz o destinatário, o Cc, o assunto e o texto. Falta só tocar no clipe 📎 e escolher as <b id="nFotos">0</b> foto(s) da galeria. A outra opção anexa as fotos sozinha, mas você cola o Para.</p>
     </div>
 
     <div class="row" style="justify-content:center;margin-top:14px">
@@ -303,14 +303,15 @@
       const links = caminhos.map((c) => RV.urlPublica("evidencias", c));
       const m = montarEmail(r, d, links);
       const mSem = montarEmail(r, d, []); // para o "Anexar fotos": as fotos vão anexadas, sem links no texto
-      let corpo = m.corpo, cortado = false;
-      let url = mailto(r, m, corpo);
+      // "Abrir e-mail pronto": destinatário, Cc, assunto e texto preenchidos; as fotos a pessoa anexa depois (sem links no texto)
+      let corpo = mSem.corpo, cortado = false;
+      let url = mailto(r, mSem, corpo);
       if (url.length > MAXURL) {
-        // e-mail longo demais para o link: manda resumo e deixa o texto completo para copiar
+        // texto longo demais para o link: manda um resumo (o texto completo fica no botão de copiar)
         cortado = true;
         const curto = (d.desc.length > 600 ? d.desc.slice(0, 600) + "…" : d.desc);
-        const m2 = montarEmail(r, Object.assign({}, d, { desc: curto }), links);
-        corpo = m2.corpo; url = mailto(r, m, corpo);
+        const m2 = montarEmail(r, Object.assign({}, d, { desc: curto }), []);
+        corpo = m2.corpo; url = mailto(r, mSem, corpo);
       }
       ultimo = { id: r.id, url, texto: m.corpo, textoSem: mSem.corpo, para: r.para || [], cc: r.cc || [], assunto: m.assunto, arquivos: itens.map((i) => i.file) };
 
@@ -320,8 +321,8 @@
       $("copiarCc").classList.toggle("hidden", !ultimo.cc.length);
       const podeCompartilhar = !!(ultimo.arquivos.length && navigator.canShare && navigator.canShare({ files: ultimo.arquivos }));
       $("compFotos").classList.toggle("hidden", !podeCompartilhar);
-      $("abrirMail").classList.toggle("primary", !podeCompartilhar);
-      $("dicaAnexar").classList.toggle("hidden", !podeCompartilhar);
+      $("nFotos").textContent = ultimo.arquivos.length;
+      $("dicaAnexar").classList.toggle("hidden", false);
       const auto = r.modo === "script";
       $("boxScript").classList.toggle("hidden", !auto);
       $("boxOutlook").classList.toggle("hidden", auto);

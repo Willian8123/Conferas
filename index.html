@@ -34,7 +34,7 @@
       <div><b>Feed <span class="dotnovo hidden" id="feedNovo"></span></b><span>Avisos, enquetes e novidades do CDD</span></div>
       <span class="go">›</span>
     </a>
-    <a class="porta marca bud" href="conferente.html" data-perm="conferente">
+    <a class="porta marca bud" href="conferente.html" data-perm="menuconf">
       <span class="gar"><img src="garrafa-bud.webp" alt="" width="60" height="230"></span>
       <div><b>Conferente <span class="dotnovo hidden" data-rec-badge></span></b><span>Rotinas, produtos e recontagem</span></div>
       <span class="go">›</span>
@@ -74,7 +74,9 @@
 
   function pode(p, perm) {
     if (!perm || p.admin) return true;
-    return (p.acessos || []).includes(perm);
+    const a = p.acessos || [];
+    if (perm === "menuconf") return a.includes("conferente") || a.includes("identificacao");
+    return a.includes(perm);
   }
   function desenhar() {
     const p = RV.logado() ? RV.perfilCache() : null;

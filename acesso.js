@@ -1,6 +1,6 @@
 // Guarda de acesso: coloque nas páginas protegidas, DEPOIS de rv-config.js e rv.js:
 //   <script src="acesso.js" data-exigir="conferente"></script>
-// data-exigir: "" (qualquer pessoa logada), "lobinho", "conferente", "ocorrencias", "controle" ou "admin".
+// data-exigir: "" (qualquer pessoa logada), "lobinho", "conferente", "identificacao", "menuconf", "ocorrencias", "controle" ou "admin".
 // Funciona sem internet: usa a cópia do perfil salva no aparelho e atualiza quando há rede.
 (function () {
   const alvo = (document.currentScript && document.currentScript.getAttribute("data-exigir")) || "";
@@ -17,12 +17,17 @@
     if (!perm) return true;
     if (p.admin) return true;
     if (perm === "admin") return false;
-    return (p.acessos || []).includes(perm);
+    const a = p.acessos || [];
+    // "identificacao": quem é Conferente ou Controle também pode; o Operador tem só esta e o Alerta Fábrica.
+    if (perm === "identificacao") return a.includes("identificacao") || a.includes("conferente") || a.includes("controle");
+    // "menuconf": a tela Conferente abre para Conferente completo ou para o Operador (que vê só a Identificação).
+    if (perm === "menuconf") return a.includes("conferente") || a.includes("identificacao");
+    return a.includes(perm);
   }
   function irParaLogin() { location.replace("entrar.html?volta=" + encodeURIComponent(arquivo)); }
   function negado(p) {
     if (!document.body) { document.addEventListener("DOMContentLoaded", () => negado(p)); return; }
-    const nomes = { lobinho: "o Lobinho (RV)", conferente: "a área do Conferente", ocorrencias: "o Alerta Fábrica", controle: "a aba do Controle", admin: "o painel de administrador" };
+    const nomes = { lobinho: "o Lobinho (RV)", conferente: "a área do Conferente", menuconf: "a área do Conferente", identificacao: "a Identificação", ocorrencias: "o Alerta Fábrica", controle: "a aba do Controle", admin: "o painel de administrador" };
     document.body.innerHTML = '<div class="wrap"><div class="ico">⛔</div><h1>Sem acesso</h1>' +
       '<p class="sub">' + (p ? esc(p.nome) + ", seu login não tem permissão para abrir " : "Seu login não tem permissão para abrir ") + (nomes[alvo] || "esta página") + ".</p>" +
       '<div class="callout yellow"><p>Se isso for um engano, peça ao administrador para liberar o seu acesso.</p></div>' +

@@ -13,7 +13,7 @@
 <title>Conferente</title>
 <link rel="stylesheet" href="ocorr.css">
 <link rel="stylesheet" href="paginas.css">
-<script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir="conferente"></script>
+<script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir="menuconf"></script>
 </head>
 <body>
 <div class="wrap">
@@ -88,5 +88,25 @@
 </div>
 <script src="util.js"></script>
 <script src="aviso.js"></script>
+<script>
+// O Operador (acesso "identificacao", sem "conferente") vê neste menu só a Identificação.
+(function () {
+  function filtrar() {
+    const p = RV.perfilCache && RV.perfilCache();
+    if (!p || p.admin) return;
+    const a = p.acessos || [];
+    if (a.includes("conferente")) return;
+    document.querySelectorAll(".item").forEach((i) => { if (i.getAttribute("href") !== "identificacao.html") i.style.display = "none"; });
+    document.querySelectorAll(".sec").forEach((sec) => {
+      const menu = sec.nextElementSibling;
+      const algum = menu && Array.from(menu.querySelectorAll(".item")).some((i) => i.style.display !== "none");
+      if (!algum) { sec.style.display = "none"; if (menu) menu.style.display = "none"; }
+    });
+  }
+  filtrar();
+  window.addEventListener("acesso-ok", filtrar);
+  window.addEventListener("DOMContentLoaded", filtrar);
+})();
+</script>
 </body>
 </html>

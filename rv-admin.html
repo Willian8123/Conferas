@@ -49,10 +49,11 @@
           <div class="acs" id="nAcs">
             <label class="chk"><input type="checkbox" value="lobinho" checked> 🐺 Lobinho (ver a própria RV)</label>
             <label class="chk"><input type="checkbox" value="conferente"> 📋 Conferente</label>
+            <label class="chk"><input type="checkbox" value="identificacao"> 🏷️ Operador (só Identificação)</label>
             <label class="chk"><input type="checkbox" value="ocorrencias"> 📨 Alerta Fábrica</label>
             <label class="chk"><input type="checkbox" value="controle"> 🎯 Controle (envia recontagem)</label>
           </div>
-          <span class="hint">Ao digitar o cargo, eu sugiro: Conferente → Conferente + Alerta Fábrica · Empilhadeira → Alerta Fábrica + Lobinho · Armazém → Lobinho. Você pode mudar.</span></div>
+          <span class="hint">Ao digitar o cargo, eu sugiro: Conferente → Conferente + Alerta Fábrica · Operador → só Identificação + Alerta Fábrica · Empilhadeira → Alerta Fábrica + Lobinho · Armazém → Lobinho. Você pode mudar.</span></div>
         <label class="chk"><input type="checkbox" id="nAdmin"> Também é administrador</label>
         <div class="row"><button class="btn" type="button" id="btnGerar">🎲 Gerar senha</button><button class="btn primary" type="submit">Criar funcionário</button></div>
       </form>
@@ -60,7 +61,7 @@
 
       <div class="sec">Cadastrados <small id="totFunc"></small></div>
       <div class="field" style="margin-bottom:8px"><label for="fFiltro">Mostrar</label>
-        <select id="fFiltro"><option value="">Todos</option><option value="lobinho">Com Lobinho</option><option value="conferente">Com Conferente</option><option value="ocorrencias">Com Alerta Fábrica</option><option value="controle">Com Controle</option><option value="nenhum">Sem nenhum acesso</option><option value="admin">Administradores</option></select></div>
+        <select id="fFiltro"><option value="">Todos</option><option value="lobinho">Com Lobinho</option><option value="conferente">Com Conferente</option><option value="identificacao">Operador (só Identificação)</option><option value="ocorrencias">Com Alerta Fábrica</option><option value="controle">Com Controle</option><option value="nenhum">Sem nenhum acesso</option><option value="admin">Administradores</option></select></div>
       <div class="list" id="listaFunc"></div>
       <div class="callout hidden" id="msgFunc"><p id="msgFuncTxt"></p></div>
     </div>
@@ -202,11 +203,11 @@
   });
 
   // ---------- acessos (qualquer combinação) ----------
-  const ACESSOS = ["lobinho", "conferente", "ocorrencias", "controle"];
-  const NOME_AC = { lobinho: "Lobinho", conferente: "Conferente", ocorrencias: "Alerta Fábrica", controle: "Controle" };
-  const ROTULO_AC = { lobinho: "🐺 Lobinho (ver a própria RV)", conferente: "📋 Conferente", ocorrencias: "📨 Alerta Fábrica", controle: "🎯 Controle (envia recontagem)" };
-  const TAG_AC = { lobinho: "t-retorno", conferente: "t-carreg", ocorrencias: "t-puxada", controle: "t-controle" };
-  const acessosPorCargo = (c) => /controle/i.test(c || "") ? ["controle", "ocorrencias", "lobinho"] : /conferente/i.test(c || "") ? ["conferente", "ocorrencias"] : /empilhadeira/i.test(c || "") ? ["ocorrencias", "lobinho"] : ["lobinho"];
+  const ACESSOS = ["lobinho", "conferente", "identificacao", "ocorrencias", "controle"];
+  const NOME_AC = { lobinho: "Lobinho", conferente: "Conferente", identificacao: "Operador", ocorrencias: "Alerta Fábrica", controle: "Controle" };
+  const ROTULO_AC = { lobinho: "🐺 Lobinho (ver a própria RV)", conferente: "📋 Conferente", identificacao: "🏷️ Operador (só Identificação)", ocorrencias: "📨 Alerta Fábrica", controle: "🎯 Controle (envia recontagem)" };
+  const TAG_AC = { lobinho: "t-retorno", conferente: "t-carreg", identificacao: "t-carreg", ocorrencias: "t-puxada", controle: "t-controle" };
+  const acessosPorCargo = (c) => /controle/i.test(c || "") ? ["controle", "ocorrencias", "lobinho"] : /operador/i.test(c || "") ? ["identificacao", "ocorrencias"] : /conferente/i.test(c || "") ? ["conferente", "ocorrencias"] : /empilhadeira/i.test(c || "") ? ["ocorrencias", "lobinho"] : ["lobinho"];
   const marcados = (id) => Array.from($(id).querySelectorAll("input[type=checkbox]")).filter((c) => c.checked).map((c) => c.value);
   const marcar = (id, lista) => $(id).querySelectorAll("input[type=checkbox]").forEach((c) => { c.checked = lista.includes(c.value); });
   const textoAcessos = (lista) => lista.length ? ACESSOS.filter((x) => lista.includes(x)).map((x) => NOME_AC[x]).join(" + ") : "nenhum";
@@ -285,7 +286,7 @@
     for (const p of f) {
       const senha = gerarSenha();
       const ac = acessosPorCargo(p.cargo);
-      try { await RV.rpc("admin_criar_usuario", { p_matricula: p.matricula, p_nome: p.nome, p_cargo: p.cargo || null, p_senha: senha, p_admin: false, p_acessos: ac }); ok.push({ ...p, senha, nivel: textoAcessos(ac) }); }
+      try { await RV.rpc("admin_criar_usuario", { p_matricula: p.matricula, p_nome: p.nome, p_cargo: p.cargo || null, p_senha: senha, p_admin: false, p_acessos: ac }); await RV.rpc("admin_definir_acessos_v2", { p_matricula: p.matricula, p_acessos: ac }); ok.push({ ...p, senha, nivel: textoAcessos(ac) }); }
       catch (e) { erros.push(p.matricula + ": " + e.message); }
     }
     let h = "";
@@ -316,6 +317,7 @@
     if (s.length < 8) return aviso("msgNovo", "A senha precisa ter pelo menos 8 caracteres.");
     try {
       await RV.rpc("admin_criar_usuario", { p_matricula: m, p_nome: n, p_cargo: c || null, p_senha: s, p_admin: $("nAdmin").checked, p_acessos: marcados("nAcs") });
+      await RV.rpc("admin_definir_acessos_v2", { p_matricula: m, p_acessos: marcados("nAcs") });
       aviso("msgNovo", "Criado. Matrícula <b>" + esc(m) + "</b> · senha <span class='senha'>" + esc(s) + "</span> (anote, ela não fica visível depois).", "green", true);
       $("nMat").value = $("nNome").value = $("nCargo").value = $("nSenha").value = ""; $("nAdmin").checked = false; nTocou = false; marcar("nAcs", ["lobinho"]);
       await recarregarFunc();
@@ -328,7 +330,7 @@
     if (b.dataset.a === "acCancelar") { editAc = null; return desenharLista(); }
     if (b.dataset.a === "acSalvar") {
       const novos = marcados("eAcs");
-      try { await RV.rpc("admin_definir_acessos", { p_matricula: m, p_acessos: novos }); editAc = null; await recarregarFunc(); aviso("msgFunc", "Acessos de " + p.nome + " atualizados: " + textoAcessos(novos) + ".", "green"); }
+      try { await RV.rpc("admin_definir_acessos_v2", { p_matricula: m, p_acessos: novos }); editAc = null; await recarregarFunc(); aviso("msgFunc", "Acessos de " + p.nome + " atualizados: " + textoAcessos(novos) + ".", "green"); }
       catch (err) { aviso("msgFunc", err.message); }
       return;
     }

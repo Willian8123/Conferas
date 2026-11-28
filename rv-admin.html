@@ -286,7 +286,7 @@
     for (const p of f) {
       const senha = gerarSenha();
       const ac = acessosPorCargo(p.cargo);
-      try { await RV.rpc("admin_criar_usuario", { p_matricula: p.matricula, p_nome: p.nome, p_cargo: p.cargo || null, p_senha: senha, p_admin: false, p_acessos: ac }); await RV.rpc("admin_definir_acessos_v2", { p_matricula: p.matricula, p_acessos: ac }); ok.push({ ...p, senha, nivel: textoAcessos(ac) }); }
+      try { await RV.rpc("admin_criar_usuario", { p_matricula: p.matricula, p_nome: p.nome, p_cargo: p.cargo || null, p_senha: senha, p_admin: false, p_acessos: ac.filter((x) => x !== "identificacao") }); await RV.rpc("admin_definir_acessos_v2", { p_matricula: p.matricula, p_acessos: ac }); ok.push({ ...p, senha, nivel: textoAcessos(ac) }); }
       catch (e) { erros.push(p.matricula + ": " + e.message); }
     }
     let h = "";
@@ -316,7 +316,7 @@
     if (!m || !n) return aviso("msgNovo", "Informe a matrícula e o nome.");
     if (s.length < 8) return aviso("msgNovo", "A senha precisa ter pelo menos 8 caracteres.");
     try {
-      await RV.rpc("admin_criar_usuario", { p_matricula: m, p_nome: n, p_cargo: c || null, p_senha: s, p_admin: $("nAdmin").checked, p_acessos: marcados("nAcs") });
+      await RV.rpc("admin_criar_usuario", { p_matricula: m, p_nome: n, p_cargo: c || null, p_senha: s, p_admin: $("nAdmin").checked, p_acessos: marcados("nAcs").filter((x) => x !== "identificacao") });
       await RV.rpc("admin_definir_acessos_v2", { p_matricula: m, p_acessos: marcados("nAcs") });
       aviso("msgNovo", "Criado. Matrícula <b>" + esc(m) + "</b> · senha <span class='senha'>" + esc(s) + "</span> (anote, ela não fica visível depois).", "green", true);
       $("nMat").value = $("nNome").value = $("nCargo").value = $("nSenha").value = ""; $("nAdmin").checked = false; nTocou = false; marcar("nAcs", ["lobinho"]);

@@ -36,6 +36,9 @@
   .totbar .n{flex:1;font-size:15px}
   .totbar .n b{font-size:20px}
   .hint{font-size:12px;color:var(--muted)}
+#folha{display:none}
+@page{size:A4;margin:0}
+@media print{body>*:not(#folha){display:none!important}#folha{display:block}#folha img{display:block;width:210mm;height:297mm;page-break-after:always}#folha img:last-child{page-break-after:auto}}
 </style>
 </head>
 <body>
@@ -62,8 +65,6 @@
     <div class="field"><label>WMS</label>
       <div class="seg" id="wms"><button type="button" class="on" data-v="OK">OK</button><button type="button" data-v="NOK">NOK</button></div></div>
   </div>
-  <div class="field" style="margin-top:10px"><label for="porPallet">Etiquetas por pallet</label>
-    <select id="porPallet"><option value="3">3 (uma folha por pallet)</option><option value="2">2</option><option value="1">1</option></select></div>
   <p class="hint" style="margin:8px 0 0">Data e hora entram sozinhas na etiqueta, e o conferente é o seu login.</p>
 
   <div class="sec">2. Pallets <small>vale um por vencimento</small></div>
@@ -94,7 +95,8 @@
   <div class="callout green hidden" id="pronto">
     <p id="prontoTxt"></p>
     <div class="row" style="margin-top:10px">
-      <a class="btn primary" id="abrirPdf" target="_blank" rel="noopener">Abrir PDF</a>
+      <button class="btn primary" type="button" id="imprimir">🖨️ Imprimir</button>
+      <a class="btn" id="abrirPdf" target="_blank" rel="noopener">Abrir PDF</a>
       <a class="btn" id="baixarPdf">Baixar</a>
       <button class="btn hidden" type="button" id="compPdf">Compartilhar</button>
     </div>
@@ -107,6 +109,7 @@
 <script src="ocorr.js"></script>
 <script src="util.js"></script>
 <script src="produtos-fonte.js"></script>
+<div id="folha"></div>
 <script src="pdf-lib.min.js"></script>
 <script src="fonte-etiqueta.js"></script>
 <script>
@@ -145,8 +148,7 @@
 
   /* ---------- cabeçalho ---------- */
   $("turnoAuto").textContent = "agora: " + turnoAuto();
-  try { $("operador").value = localStorage.getItem(CK_OP) || ""; $("porPallet").value = localStorage.getItem("ident_pp_v1") || "3"; } catch (e) {}
-  $("porPallet").addEventListener("change", () => { try { localStorage.setItem("ident_pp_v1", $("porPallet").value); } catch (e) {} desenhar(); });
+  try { $("operador").value = localStorage.getItem(CK_OP) || ""; } catch (e) {}
   $("operador").addEventListener("change", () => { try { localStorage.setItem(CK_OP, $("operador").value.trim()); } catch (e) {} marcarMudou(); });
   $("wms").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -154,7 +156,7 @@
     [...$("wms").children].forEach((x) => { x.classList.toggle("on", x === b); x.classList.toggle("nok", x === b && wms === "NOK"); });
     marcarMudou();
   });
-  ["fabrica", "nf", "placa", "turno", "porPallet"].forEach((i) => $(i).addEventListener("input", marcarMudou));
+  ["fabrica", "nf", "placa", "turno"].forEach((i) => $(i).addEventListener("input", marcarMudou));
   $("placa").addEventListener("input", () => { $("placa").value = $("placa").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
 
   function marcarMudou() { registrado = null; $("pronto").classList.add("hidden"); }
@@ -251,7 +253,7 @@
   $("limpar").addEventListener("click", () => { if (itens.length && !confirm("Limpar a lista da carreta?")) return; itens = []; escolhido = null; desenharPick(); marcarMudou(); desenhar(); });
 
   const total = () => itens.reduce((s, i) => s + i.qtd, 0);
-  const porPallet = () => parseInt($("porPallet").value, 10) || 3;
+  const porPallet = () => 3; // padrão: 3 etiquetas por pallet = 1 folha por pallet
   const folhas = (n, pp) => Math.ceil((n == null ? total() : n) * (pp || porPallet()) / 3);
   function desenhar() {
     $("totP").textContent = total(); $("totF").textContent = folhas();
@@ -275,14 +277,39 @@
   const largTxt = (t, size, bold) => { const g = bold ? FE.b : FE.r; let w = 0; for (const ch of t) { const e = g[ch] || FE.b[ch] || FE.b[" "]; w += e[0]; } return w * size / FE.upm; };
   const LABEL_W = 495.9, LABEL_H = 258.1, GAPV = 6.4, OX = 22, SX = (595.28 - 2 * OX) / LABEL_W; // etiqueta esticada na largura da folha
   let logoCache = null;
-  async function montarPdf(c) {
+  // "doc" de mentira que desenha em canvas (para imprimir direto pela tela de impressão do celular)
+  const ESC = 3;
+  function docCanvas() {
+    const paginas = [], PWc = 595.28, PHc = 841.89, m = document.createElement("canvas").getContext("2d"), F = (s) => "bold " + s + "px Helvetica, Arial, sans-serif";
+    const fonte = { widthOfTextAtSize: (t, s) => { m.font = F(s); return m.measureText(t).width; } };
+    return { paginas, fonte, addPage() {
+      const cv = document.createElement("canvas"); cv.width = Math.round(PWc * ESC); cv.height = Math.round(PHc * ESC);
+      const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = "#000"; x.strokeStyle = "#000"; x.lineCap = "butt"; paginas.push(cv);
+      const Y = (y) => (PHc - y) * ESC;
+      return {
+        drawLine({ start, end, thickness }) { x.lineWidth = thickness * ESC; x.beginPath(); x.moveTo(start.x * ESC, Y(start.y)); x.lineTo(end.x * ESC, Y(end.y)); x.stroke(); },
+        drawRectangle({ x: rx, y: ry, width, height, borderWidth }) { x.lineWidth = borderWidth * ESC; x.strokeRect(rx * ESC, Y(ry + height), width * ESC, height * ESC); },
+        drawSvgPath(d, { x: px, y: py, scale }) { x.save(); x.translate(px * ESC, Y(py)); x.scale(scale * ESC, scale * ESC); x.fill(new Path2D(d)); x.restore(); },
+        drawText(t, { x: tx, y: ty, size }) { x.font = F(size * ESC); x.textBaseline = "alphabetic"; x.fillText(t, tx * ESC, Y(ty)); },
+        drawImage(img, { x: ix, y: iy, width, height }) { x.drawImage(img, ix * ESC, Y(iy + height), width * ESC, height * ESC); }
+      };
+    } };
+  }
+  let ultimoCfg = null;
+  async function montarPdf(c, modo) {
+    ultimoCfg = c;
+    const emCanvas = modo === "canvas";
     const { PDFDocument, StandardFonts, rgb } = PDFLib;
-    const doc = await PDFDocument.create();
-    const hb = await doc.embedFont(StandardFonts.HelveticaBold);
+    const doc = emCanvas ? docCanvas() : await PDFDocument.create();
+    const hb = emCanvas ? doc.fonte : await doc.embedFont(StandardFonts.HelveticaBold);
     if (!logoCache) { try { logoCache = await (await fetch("logo-abinbev.jpg")).arrayBuffer(); } catch (e) { logoCache = false; } }
-    const logo = logoCache ? await doc.embedJpg(logoCache) : null;
+    let logo = null;
+    if (logoCache) {
+      if (emCanvas) { logo = new Image(); logo.src = URL.createObjectURL(new Blob([logoCache], { type: "image/jpeg" })); await logo.decode(); }
+      else logo = await doc.embedJpg(logoCache);
+    }
     const PW = 595.28, PH = 841.89, top0 = (PH - (3 * LABEL_H + 2 * GAPV)) / 2;
-    const preto = rgb(0, 0, 0);
+    const preto = emCanvas ? null : rgb(0, 0, 0);
     const quando = new Date(c.quando || Date.now());
     const hora = fmt(quando) + " " + p2(quando.getHours()) + ":" + p2(quando.getMinutes());
     const etiquetas = [];
@@ -356,8 +383,21 @@
       rod.forEach(([rot, val, cr, cv2, mw]) => { const r = centro(rot, cr, 248.9, 4.9, true); sub(r.x0, r.x1, 249.4, 0.5); centro(String(val), cv2, 255.9, 4.9, true, mw); });
       texto("InstaID", 274.9, 255.1, 2.7, true);
     });
-    return await doc.save();
+    return emCanvas ? doc.paginas : await doc.save();
   }
+
+  $("imprimir").addEventListener("click", async () => {
+    const b = $("imprimir"), t0 = b.textContent;
+    if (!ultimoCfg) return;
+    b.disabled = true; b.textContent = "Preparando…";
+    try {
+      const pgs = await montarPdf(ultimoCfg, "canvas"), box = $("folha"); box.innerHTML = "";
+      const ims = pgs.map((cv) => { const im = new Image(); im.src = cv.toDataURL("image/jpeg", 0.92); box.appendChild(im); return im; });
+      await Promise.all(ims.map((im) => im.decode()));
+      window.print();
+    } catch (e) { alert("Não consegui preparar a impressão: " + (e.message || e)); }
+    b.disabled = false; b.textContent = t0;
+  });
 
   function mostrarPdf(bytes, nome, texto) {
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);

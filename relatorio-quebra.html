@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d24">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Relatório de quebra</title>
+<script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir="controle"></script>
+<style>
+:root{--bg:#070d24;--pn:#0f1830;--pn2:#131e3a;--ln:#222f4f;--tx:#e6ebf7;--mut:#8c99b8;--acc:#f5b400;
+ --c1:#5b8def;--c2:#e5a62e;--c3:#3fb0a0;--bad:#e5645a;--ok:#4cba7e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1320px;margin:0 auto;padding:16px 20px 60px}
+.hide{display:none!important}
+a{color:inherit}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.back{font-size:13px;color:var(--mut);text-decoration:none;display:inline-block;margin-bottom:8px}.back:hover{color:var(--tx)}
+h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
+.sub{margin:3px 0 0;color:var(--mut);font-size:13px}
+.btn{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:6px;border:1px solid var(--ln);background:var(--pn2);color:var(--tx);cursor:pointer}
+.btn:hover{border-color:#3a4a74}.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a1300}
+.bar{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;margin-bottom:14px}
+.g{display:flex;flex-direction:column;gap:5px;min-width:0}
+.g>label,.lb{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+input,select{font:inherit;font-size:13px;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;min-height:36px}
+input:focus,select:focus{outline:2px solid #3a5bbf;outline-offset:0;border-color:#3a5bbf}
+input[type=date]{color-scheme:dark}
+.dts{display:flex;align-items:center;gap:6px}.dts span{color:var(--mut)}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;padding:8px 12px;border:0;border-right:1px solid var(--ln);background:var(--bg);color:var(--mut);cursor:pointer;min-height:36px}
+.seg button:last-child{border-right:0}.seg button.on{background:#1b2a52;color:var(--tx);font-weight:600}.seg button:hover{color:var(--tx)}
+.grow{flex:1;min-width:180px}.grow input{width:100%}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:14px 16px;min-width:0}
+.card h2{margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.card h2 small{text-transform:none;letter-spacing:0;font-weight:400;margin-left:6px}
+.kpi{grid-column:span 3}.kpi .v{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.1}.kpi .d{margin-top:6px;font-size:12px;color:var(--mut)}
+.up{color:var(--bad)}.dn{color:var(--ok)}
+.s8{grid-column:span 8}.s4{grid-column:span 4}.s6{grid-column:span 6}.s12{grid-column:span 12}
+.lg{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rk .r{padding:7px 0;border-top:1px solid var(--ln)}.rk .r:first-child{border-top:0;padding-top:0}
+.rk .h{display:flex;justify-content:space-between;gap:12px;font-size:13px}.rk .h span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk .h b{font-weight:600}.rk .h em{font-style:normal;color:var(--mut);font-size:12px;margin-left:6px}
+.rk .t{height:5px;border-radius:3px;background:var(--bg);margin-top:5px;overflow:hidden}.rk .t i{display:block;height:100%;border-radius:3px;background:var(--c1)}
+.rk.clk .r{cursor:pointer}.rk.clk .r:hover .h span{color:#fff}
+.rk .mut .h span{color:var(--mut)}
+.vazio{color:var(--mut);padding:10px 0}
+.tw{overflow:auto;border:1px solid var(--ln);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}
+th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--pn2);position:sticky;top:0;cursor:pointer;user-select:none}
+th.n,td.n{text-align:right}tbody tr:hover{background:#101b38}tbody tr:last-child td{border-bottom:0}
+td .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--ln)}
+td.pr{max-width:340px;overflow:hidden;text-overflow:ellipsis}
+.mais{text-align:center;margin-top:12px}
+.err{background:#3a1717;border:1px solid #6b2a2a;color:#ffc9c4;border-radius:8px;padding:12px 14px;margin-bottom:14px}
+svg text{fill:var(--mut);font-size:11px;font-family:inherit}
+@media(max-width:1000px){.s8,.s4,.s6{grid-column:span 12}.kpi{grid-column:span 6}}
+@media(max-width:560px){.wrap{padding:14px 14px 50px}.kpi .v{font-size:26px}.bar{padding:12px}.seg{width:100%}.seg button{flex:1;padding:8px 4px}.g{flex:1 1 100%}.dts input{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Início</a>
+  <div class="top">
+    <div><h1>Relatório de quebra</h1><p class="sub" id="resumo">&nbsp;</p></div>
+    <button class="btn pri" type="button" id="csv">Exportar CSV</button>
+  </div>
+
+  <div class="bar">
+    <div class="g"><label>Período</label>
+      <div class="dts"><input id="de" type="date"><span>a</span><input id="ate" type="date"></div></div>
+    <div class="g"><label>Atalho</label>
+      <div class="seg" id="atalhos"><button type="button" data-p="7">7 dias</button><button type="button" data-p="30">30 dias</button><button type="button" data-p="mes">Este mês</button><button type="button" data-p="ant">Mês passado</button></div></div>
+    <div class="g"><label>Área</label>
+      <div class="seg" id="areas"><button type="button" data-a="">Todas</button><button type="button" data-a="retorno">Retorno</button><button type="button" data-a="empurrada">Empurrada</button><button type="button" data-a="carregamento">Carregamento</button></div></div>
+    <div class="g"><label for="fTurno">Turno</label><select id="fTurno"><option value="">Todos</option><option>A</option><option>B</option><option>C</option></select></div>
+    <div class="g"><label for="fFab">Fábrica</label><select id="fFab"><option value="">Todas</option></select></div>
+    <div class="g grow"><label for="fBusca">Buscar</label><input id="fBusca" type="search" placeholder="Produto, código, quem causou…" autocomplete="off"></div>
+  </div>
+
+  <div class="err hide" id="erro"></div>
+  <div id="dash"><p class="sub">Carregando…</p></div>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const ROT = { retorno: "Retorno de rota", empurrada: "Empurrada", carregamento: "Carregamento" };
+  const COR = { retorno: "var(--c1)", empurrada: "var(--c2)", carregamento: "var(--c3)" };
+  const ORDEM = ["retorno", "empurrada", "carregamento"];
+  const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const p2 = (n) => String(n).padStart(2, "0"), ymd = (d) => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  const br = (s) => s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4);
+  const num = (n) => Number(n).toLocaleString("pt-BR");
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const dt = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  let dados = [], anterior = [], filtro = { area: "", turno: "", fab: "", q: "" }, ord = { col: "data", dir: -1 }, mostrar = 50;
+
+  /* ---------- período e carga ---------- */
+  function atalho(p) {
+    const h = new Date(); let a, b = h;
+    if (p === "mes") a = new Date(h.getFullYear(), h.getMonth(), 1);
+    else if (p === "ant") { a = new Date(h.getFullYear(), h.getMonth() - 1, 1); b = new Date(h.getFullYear(), h.getMonth(), 0); }
+    else a = new Date(h.getFullYear(), h.getMonth(), h.getDate() - (+p - 1));
+    $("de").value = ymd(a); $("ate").value = ymd(b); carregar();
+  }
+  async function carregar() {
+    $("erro").classList.add("hide");
+    const de = $("de").value, ate = $("ate").value;
+    if (!de || !ate || de > ate) return;
+    const dias = Math.round((dt(ate) - dt(de)) / 864e5) + 1, pAte = new Date(dt(de).getTime() - 864e5), pDe = new Date(pAte.getTime() - (dias - 1) * 864e5);
+    $("dash").innerHTML = '<p class="sub">Carregando…</p>';
+    try {
+      const [a, b] = await Promise.all([RV.rpc("quebra_relatorio", { p_de: de, p_ate: ate }), RV.rpc("quebra_relatorio", { p_de: ymd(pDe), p_ate: ymd(pAte) })]);
+      dados = Array.isArray(a) ? a : []; anterior = Array.isArray(b) ? b : [];
+      const fabs = [...new Set(dados.concat(anterior).map((x) => x.fabrica).filter(Boolean))].sort();
+      $("fFab").innerHTML = '<option value="">Todas</option>' + fabs.map((f) => "<option>" + esc(f) + "</option>").join("");
+      if (!fabs.includes(filtro.fab)) filtro.fab = "";
+      $("fFab").value = filtro.fab; mostrar = 50; desenhar();
+    } catch (e) {
+      $("dash").innerHTML = "";
+      $("erro").textContent = e.rede ? "Sem internet." : (e.message || "Não foi possível carregar o relatório.");
+      $("erro").classList.remove("hide");
+    }
+  }
+
+  /* ---------- filtros ---------- */
+  function aplica(l) {
+    const q = norm(filtro.q).trim();
+    return l.filter((x) => (!filtro.area || x.origem === filtro.area) && (!filtro.turno || x.turno === filtro.turno) && (!filtro.fab || x.fabrica === filtro.fab) &&
+      (!q || norm(x.cod + " " + x.produto + " " + x.causador + " " + x.por + " " + x.fabrica).includes(q)));
+  }
+  const soma = (l) => l.reduce((s, x) => s + (+x.caixas || 0), 0);
+  function agrupar(l, chave) {
+    const m = new Map(); l.forEach((x) => { const k = chave(x); if (k != null) m.set(k, (m.get(k) || 0) + (+x.caixas || 0)); });
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  }
+  function ranking(lista, total, n, opt) {
+    opt = opt || {};
+    if (!lista.length) return '<div class="vazio">Sem dados no período.</div>';
+    const topo = lista[0][1] || 1;
+    return '<div class="rk' + (opt.clk ? " clk" : "") + '">' + lista.slice(0, n).map(([k, v]) => '<div class="r' + (opt.mut && opt.mut(k) ? " mut" : "") + '"' + (opt.clk ? ' data-k="' + esc(opt.clk(k)) + '"' : "") + '><div class="h"><span title="' + esc(k) + '">' + esc(opt.nome ? opt.nome(k) : k) + '</span><div><b>' + num(v) + "</b><em>" + pct(v, total) + '%</em></div></div><div class="t"><i style="width:' + Math.max(2, Math.round(v / topo * 100)) + "%;" + (opt.cor ? "background:" + opt.cor(k) : "") + '"></i></div></div>').join("") + "</div>";
+  }
+
+  /* ---------- gráfico por dia (barras empilhadas por área) ---------- */
+  function grafico(f) {
+    const de = $("de").value, ate = $("ate").value, dias = Math.round((dt(ate) - dt(de)) / 864e5) + 1, porMes = dias > 62;
+    const chaves = [];
+    if (porMes) { const a = dt(de); const c = new Date(a.getFullYear(), a.getMonth(), 1); while (c <= dt(ate)) { chaves.push(c.getFullYear() + "-" + p2(c.getMonth() + 1)); c.setMonth(c.getMonth() + 1); } }
+    else for (let i = 0; i < dias; i++) chaves.push(ymd(new Date(dt(de).getTime() + i * 864e5)));
+    const m = new Map(chaves.map((k) => [k, { retorno: 0, empurrada: 0, carregamento: 0 }]));
+    f.forEach((x) => { const k = porMes ? x.data.slice(0, 7) : x.data, o = m.get(k); if (o && o[x.origem] != null) o[x.origem] += +x.caixas || 0; });
+    const W = Math.max(280, ($("gr") ? $("gr").clientWidth : 640)), H = 230, L = 38, B = 24, T = 8, R = 6, iw = W - L - R, ih = H - T - B;
+    const tot = chaves.map((k) => { const o = m.get(k); return o.retorno + o.empurrada + o.carregamento; });
+    const mx = Math.max(1, ...tot), passo = mx <= 5 ? 1 : mx <= 10 ? 2 : mx <= 25 ? 5 : mx <= 50 ? 10 : mx <= 100 ? 20 : mx <= 250 ? 50 : mx <= 500 ? 100 : Math.pow(10, Math.floor(Math.log10(mx)));
+    const topoY = Math.ceil(mx / passo) * passo, bw = iw / chaves.length, larg = Math.max(2, Math.min(34, bw * 0.68));
+    let s = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="Caixas quebradas por ' + (porMes ? "mês" : "dia") + '">';
+    for (let v = 0; v <= topoY; v += passo) { const y = T + ih - (v / topoY) * ih; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#222f4f" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + "</text>"; }
+    const cada = Math.max(1, Math.ceil(chaves.length / Math.floor(iw / 46)));
+    chaves.forEach((k, i) => {
+      const o = m.get(k), x = L + i * bw + (bw - larg) / 2; let y = T + ih;
+      const nome = porMes ? k.slice(5) + "/" + k.slice(2, 4) : k.slice(8) + "/" + k.slice(5, 7);
+      ORDEM.forEach((a) => { const h = (o[a] / topoY) * ih; if (h > 0) { y -= h; s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + larg.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + COR[a] + '"><title>' + nome + " · " + ROT[a] + ": " + o[a] + " cx</title></rect>"; } });
+      if (i % cada === 0) s += '<text x="' + (x + larg / 2) + '" y="' + (H - 7) + '" text-anchor="middle">' + nome + "</text>";
+    });
+    return s + "</svg>";
+  }
+
+  /* ---------- tela ---------- */
+  function desenhar() {
+    document.querySelectorAll("#areas button").forEach((b) => b.classList.toggle("on", b.dataset.a === filtro.area));
+    const F = aplica(dados), P = aplica(anterior), tot = soma(F), totP = soma(P);
+    $("resumo").textContent = br($("de").value) + " a " + br($("ate").value) + " · " + num(F.length) + " lançamento" + (F.length === 1 ? "" : "s");
+    if (!dados.length) { $("dash").innerHTML = '<div class="card"><div class="vazio">Nenhuma quebra registrada neste período.</div></div>'; return; }
+
+    const porArea = ORDEM.map((a) => [a, soma(F.filter((x) => x.origem === a))]);
+    const lider = porArea.slice().sort((a, b) => b[1] - a[1])[0];
+    const prods = agrupar(F, (x) => x.cod + "\u0001" + x.produto), caus = agrupar(F, (x) => x.causador || "Não informado");
+    const dif = totP ? Math.round(((tot - totP) / totP) * 100) : null;
+    const delta = dif == null ? "Sem dados no período anterior" : '<span class="' + (dif > 0 ? "up" : dif < 0 ? "dn" : "") + '">' + (dif > 0 ? "▲ " : dif < 0 ? "▼ " : "") + Math.abs(dif) + "%</span> vs. período anterior (" + num(totP) + " cx)";
+    const dias = Math.max(1, Math.round((dt($("ate").value) - dt($("de").value)) / 864e5) + 1);
+
+    $("dash").innerHTML =
+      '<div class="grid">' +
+      '<div class="card kpi"><h2>Caixas quebradas</h2><div class="v">' + num(tot) + '</div><div class="d">' + delta + "</div></div>" +
+      '<div class="card kpi"><h2>Lançamentos</h2><div class="v">' + num(F.length) + '</div><div class="d">' + num(new Set(F.map((x) => x.cod)).size) + " produtos diferentes</div></div>" +
+      '<div class="card kpi"><h2>Média por dia</h2><div class="v">' + (tot / dias).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + '</div><div class="d">em ' + dias + " dia" + (dias > 1 ? "s" : "") + "</div></div>" +
+      '<div class="card kpi"><h2>Maior origem</h2><div class="v" style="font-size:24px;padding-top:4px">' + (tot && lider[1] ? ROT[lider[0]] : "—") + '</div><div class="d">' + (tot && lider[1] ? pct(lider[1], tot) + "% das caixas (" + num(lider[1]) + ")" : "Sem quebras") + "</div></div>" +
+
+      '<div class="card s8"><h2>Caixas por ' + (dias > 62 ? "mês" : "dia") + '</h2><div class="lg">' + ORDEM.map((a) => '<span><i style="background:' + COR[a] + '"></i>' + ROT[a] + "</span>").join("") + '</div><div id="gr">' + "</div></div>" +
+      '<div class="card s4"><h2>De onde vem a quebra <small>clique para filtrar</small></h2>' + ranking(porArea.filter((x) => x[1] > 0 || tot === 0), tot, 3, { nome: (k) => ROT[k], clk: (k) => k, cor: (k) => COR[k] }) + "</div>" +
+
+      '<div class="card s6"><h2>Produtos que mais quebram</h2>' + ranking(prods, tot, 10, { nome: (k) => k.replace("\u0001", " · ") }) + "</div>" +
+      '<div class="card s6"><h2>Quem causou</h2>' + ranking(caus, tot, 10, { mut: (k) => k === "Não informado", cor: (k) => (k === "Não informado" ? "#4a587c" : "var(--c2)") }) + "</div>" +
+
+      '<div class="card s4"><h2>Por turno</h2>' + ranking(agrupar(F, (x) => (x.turno ? "Turno " + x.turno : null)).sort((a, b) => a[0] < b[0] ? -1 : 1), tot, 3, {}) + "</div>" +
+      '<div class="card s4"><h2>Por fábrica <small>quebras do Alerta Fábrica</small></h2>' + ranking(agrupar(F, (x) => x.fabrica || null), tot, 8, { cor: () => "var(--c3)" }) + "</div>" +
+      '<div class="card s4"><h2>Registrado por</h2>' + ranking(agrupar(F, (x) => x.por || null), tot, 8, { cor: () => "#7d8bb0" }) + "</div>" +
+
+      '<div class="card s12"><h2>Lançamentos</h2><div class="tw"><table><thead><tr>' + COLS.map((c) => '<th data-c="' + c.k + '" class="' + (c.n ? "n" : "") + '">' + c.t + (ord.col === c.k ? (ord.dir > 0 ? " ▲" : " ▼") : "") + "</th>").join("") + '</tr></thead><tbody id="tb"></tbody></table></div><div class="mais" id="mais"></div></div>' +
+      "</div>";
+    $("gr").innerHTML = grafico(F);
+    tabela(F);
+  }
+  const COLS = [{ k: "data", t: "Data" }, { k: "origem", t: "Área" }, { k: "produto", t: "Produto" }, { k: "caixas", t: "Caixas", n: 1 }, { k: "turno", t: "Turno" }, { k: "fabrica", t: "Fábrica" }, { k: "causador", t: "Quem causou" }, { k: "por", t: "Registrado por" }];
+  function tabela(F) {
+    const v = (x, k) => (k === "data" ? x.data + " " + x.hora : k === "caixas" ? +x.caixas : k === "origem" ? ROT[x.origem] : String(x[k] || "").toLowerCase());
+    const L = F.slice().sort((a, b) => { const A = v(a, ord.col), B = v(b, ord.col); return (A < B ? -1 : A > B ? 1 : 0) * ord.dir || b.id - a.id; });
+    $("tb").innerHTML = L.slice(0, mostrar).map((x) => "<tr><td>" + br(x.data) + " " + esc(x.hora) + '</td><td><span class="tag" style="border-color:' + COR[x.origem] + '">' + esc(ROT[x.origem] || x.origem) + '</span></td><td class="pr" title="' + esc(x.cod + " · " + x.produto) + '">' + esc(x.cod) + " · " + esc(x.produto) + '</td><td class="n">' + x.caixas + "</td><td>" + esc(x.turno) + "</td><td>" + esc(x.fabrica || "—") + "</td><td>" + esc(x.causador || "—") + "</td><td>" + esc(x.por) + "</td></tr>").join("") || '<tr><td colspan="8" class="vazio">Nada com esses filtros.</td></tr>';
+    $("mais").innerHTML = L.length > mostrar ? '<button class="btn" type="button" id="maisB">Mostrar mais (' + (L.length - mostrar) + " restantes)</button>" : (L.length > 50 ? '<span class="sub">' + L.length + " lançamentos</span>" : "");
+    if ($("maisB")) $("maisB").onclick = () => { mostrar += 100; tabela(F); };
+  }
+
+  /* ---------- CSV ---------- */
+  function baixar() {
+    const f = aplica(dados), cel = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+    const cab = ["Data", "Hora", "Área", "Fábrica", "Turno", "Código", "Produto", "Caixas", "Quem causou", "Registrado por", "Referência"];
+    const linhas = f.map((x) => [br(x.data), x.hora, ROT[x.origem] || x.origem, x.fabrica, x.turno, x.cod, x.produto, x.caixas, x.causador, x.por, x.ref].map(cel).join(";"));
+    const blob = new Blob(["\ufeff" + [cab.map(cel).join(";")].concat(linhas).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "quebra_" + $("de").value + "_a_" + $("ate").value + (filtro.area ? "_" + filtro.area : "") + ".csv";
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  /* ---------- eventos ---------- */
+  $("atalhos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) atalho(b.dataset.p); });
+  $("areas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { filtro.area = b.dataset.a; mostrar = 50; desenhar(); } });
+  $("fTurno").addEventListener("change", () => { filtro.turno = $("fTurno").value; mostrar = 50; desenhar(); });
+  $("fFab").addEventListener("change", () => { filtro.fab = $("fFab").value; mostrar = 50; desenhar(); });
+  let tq; $("fBusca").addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(() => { filtro.q = $("fBusca").value; mostrar = 50; desenhar(); }, 200); });
+  $("de").addEventListener("change", carregar); $("ate").addEventListener("change", carregar);
+  $("csv").addEventListener("click", baixar);
+  $("dash").addEventListener("click", (e) => {
+    const r = e.target.closest(".rk.clk .r"); if (r) { filtro.area = filtro.area === r.dataset.k ? "" : r.dataset.k; desenhar(); return; }
+    const th = e.target.closest("th[data-c]"); if (th) { ord = { col: th.dataset.c, dir: ord.col === th.dataset.c ? -ord.dir : (th.dataset.c === "caixas" || th.dataset.c === "data" ? -1 : 1) }; desenhar(); }
+  });
+  let tr; addEventListener("resize", () => { clearTimeout(tr); tr = setTimeout(() => { if ($("gr")) $("gr").innerHTML = grafico(aplica(dados)); }, 150); });
+  atalho("mes");
+})();
+</script>
+</body>
+</html>

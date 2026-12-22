@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d24">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Quebras (B.O)</title>
+<link rel="stylesheet" href="ocorr.css">
+<script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir="conferente"></script>
+<style>
+.wrap{max-width:1000px}
+.seg{display:flex;gap:6px;margin:14px 0}
+.seg button{flex:1;padding:11px 8px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:14px;font-weight:600}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
+.seg b{display:inline-block;margin-left:4px;min-width:20px;padding:0 6px;border-radius:10px;background:#d93025;color:#fff;font-size:12px;line-height:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.bo{display:flex;flex-direction:column;text-align:left;border:1px solid var(--border);border-radius:14px;background:var(--callout);color:var(--text);font:inherit;padding:0;overflow:hidden;cursor:pointer}
+.bo.pend{border-color:var(--accent)}
+.bo .ft{height:150px;background:var(--bg) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;position:relative}
+.bo .ft .nf{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;border-radius:10px;padding:2px 8px;font-size:12px}
+.bo .tx{padding:12px 14px}
+.bo .l1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;border:1px solid var(--border)}
+.chip.p{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}.chip.l{background:#1d5e3a;border-color:#1d5e3a;color:#fff}
+.bo .t{font-size:17px;font-weight:700;margin:8px 0 2px}.bo small{color:var(--muted);display:block;font-size:13px}
+.vazio{color:var(--muted);text-align:center;padding:40px 10px}
+#det{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);overflow:auto;padding:max(12px,env(safe-area-inset-top)) 12px 24px}
+#det .box{max-width:620px;margin:0 auto;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:16px}
+#det h2{margin:0;font-size:20px}
+.fx{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--callout);color:var(--text);font-size:18px;flex:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
+.gal a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--border)}.gal img{width:100%;height:100%;object-fit:cover;display:block}
+table{width:100%;border-collapse:collapse;margin:6px 0 4px}td,th{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}td.n,th.n{text-align:right;font-weight:700}
+.info{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:10px 0}.info span{color:var(--muted)}
+.acoes{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="conferente.html">← Conferente</a>
+  <div class="ico">💥</div>
+  <h1>Quebras (B.O)</h1>
+  <p class="sub">B.O feitos pela equipe. Abra, lance no WMS e dê baixa aqui.</p>
+  <div class="seg" id="seg"><button type="button" data-s="pendente" class="on">Pendentes <b id="nPend" class="hidden"></b></button><button type="button" data-s="lancado">Lançados</button><button type="button" data-s="todos">Todos</button></div>
+  <div class="callout red hidden" id="erro"><p id="erroTxt"></p></div>
+  <div class="cards" id="cards"></div>
+</div>
+<div id="det" class="hidden"></div>
+<script src="quebra.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id), esc = Quebra.esc, ROT = Quebra.ROTULO;
+  let filtro = "pendente", lista = [], aberto = null;
+  const br = (s) => s.slice(8, 10) + "/" + s.slice(5, 7);
+  function quando(b) {
+    const h = new Date(), p2 = (n) => String(n).padStart(2, "0"), hoje = h.getFullYear() + "-" + p2(h.getMonth() + 1) + "-" + p2(h.getDate());
+    const o = new Date(h.getTime() - 864e5), ont = o.getFullYear() + "-" + p2(o.getMonth() + 1) + "-" + p2(o.getDate());
+    return (b.data === hoje ? "hoje" : b.data === ont ? "ontem" : br(b.data)) + " " + b.hora;
+  }
+  const cx = (b) => b.itens.reduce((s, i) => s + i.caixas, 0);
+  async function carregar() {
+    $("erro").classList.add("hidden");
+    try { lista = await RV.rpc("quebra_bo_listar", { p_status: "todos", p_limite: 200 }); if (!Array.isArray(lista)) lista = []; }
+    catch (e) { $("erroTxt").textContent = e.rede ? "Sem internet." : (e.message || "Não consegui carregar."); $("erro").classList.remove("hidden"); return; }
+    desenhar();
+  }
+  function desenhar() {
+    const np = lista.filter((b) => b.status === "pendente").length;
+    $("nPend").textContent = np; $("nPend").classList.toggle("hidden", !np);
+    document.querySelectorAll("#seg button").forEach((b) => b.classList.toggle("on", b.dataset.s === filtro));
+    const v = lista.filter((b) => filtro === "todos" || b.status === filtro);
+    $("cards").innerHTML = v.length ? v.map((b) => {
+      const f = b.fotos && b.fotos[0];
+      return '<button type="button" class="bo ' + (b.status === "pendente" ? "pend" : "") + '" data-id="' + b.id + '"><div class="ft"' + (f ? ' style="background-image:url(\'' + esc(Quebra.urlFoto(f)) + '\')"' : "") + ">" + (f ? "" : "Sem foto") + (b.fotos.length > 1 ? '<span class="nf">' + b.fotos.length + " fotos</span>" : "") + "</div>" +
+        '<div class="tx"><div class="l1"><span class="chip">' + esc(ROT[b.origem] || b.origem) + '</span><span class="chip ' + (b.status === "pendente" ? "p" : "l") + '">' + (b.status === "pendente" ? "Pendente" : "Lançado") + "</span></div>" +
+        '<div class="t">' + b.itens.length + " produto" + (b.itens.length > 1 ? "s" : "") + " · " + cx(b) + " cx</div><small>" + esc(b.itens[0] ? b.itens[0].produto : "") + (b.itens.length > 1 ? " +" + (b.itens.length - 1) : "") + "</small><small>" + quando(b) + " · " + esc(b.por) + "</small></div></button>";
+    }).join("") : '<div class="vazio" style="grid-column:1/-1">' + (filtro === "pendente" ? "Nenhum B.O pendente. ✅" : "Nada por aqui.") + "</div>";
+  }
+  function abrir(id) {
+    const b = lista.find((x) => x.id === id); if (!b) return; aberto = b;
+    const d = $("det"); d.classList.remove("hidden"); document.body.style.overflow = "hidden";
+    d.innerHTML = '<div class="box"><div class="fx"><div><h2>B.O #' + b.id + '</h2><span class="chip ' + (b.status === "pendente" ? "p" : "l") + '" style="margin-top:6px">' + (b.status === "pendente" ? "Pendente de lançamento" : "Lançado no WMS") + '</span></div><button class="x" type="button" id="fecha" aria-label="Fechar">✕</button></div>' +
+      (b.fotos.length ? '<div class="gal">' + b.fotos.map((f, i) => '<a href="' + esc(Quebra.urlFoto(f)) + '" target="_blank" rel="noopener"><img src="' + esc(Quebra.urlFoto(f)) + '" alt="Foto ' + (i + 1) + '" loading="lazy"></a>').join("") + "</div>" : '<p class="sub">Sem fotos neste B.O.</p>') +
+      "<table><thead><tr><th>Código</th><th>Produto</th><th class=\"n\">Caixas</th></tr></thead><tbody>" + b.itens.map((i) => "<tr><td>" + esc(i.cod) + "</td><td>" + esc(i.produto) + '</td><td class="n">' + i.caixas + "</td></tr>").join("") + '<tr><td></td><td><b>Total</b></td><td class="n">' + cx(b) + "</td></tr></tbody></table>" +
+      '<div class="info"><span>Área</span><div>' + esc(ROT[b.origem] || b.origem) + "</div><span>Quando</span><div>" + br(b.data) + " " + b.hora + " · turno " + esc(b.turno) + "</div><span>Registrado por</span><div>" + esc(b.por) + "</div><span>Quem causou</span><div>" + esc(b.causador || "Não informado") + "</div>" + (b.obs ? "<span>Observação</span><div>" + esc(b.obs) + "</div>" : "") + (b.status === "lancado" ? "<span>Lançado por</span><div>" + esc(b.lancado_por) + " · " + esc(b.lancado_em) + "</div>" : "") + "</div>" +
+      '<div class="acoes">' + (b.status === "pendente" ? '<button class="btn primary big" type="button" id="baixa">✅ Já lancei no WMS</button>' : '<button class="btn big" type="button" id="reabre">↩️ Voltar para pendente</button>') + '<button class="btn" type="button" id="copia">📋 Copiar resumo</button></div></div>';
+    $("fecha").onclick = fechar;
+    if ($("baixa")) $("baixa").onclick = () => marcar(b, true);
+    if ($("reabre")) $("reabre").onclick = () => marcar(b, false);
+    $("copia").onclick = async () => {
+      const t = "B.O #" + b.id + " · " + (ROT[b.origem] || b.origem) + " · " + br(b.data) + " " + b.hora + "\n" + b.itens.map((i) => i.cod + " - " + i.produto + ": " + i.caixas + " cx").join("\n") + "\nTotal: " + cx(b) + " cx" + (b.causador ? "\nQuem causou: " + b.causador : "") + (b.obs ? "\nObs.: " + b.obs : "");
+      try { await navigator.clipboard.writeText(t); $("copia").textContent = "✔ Copiado"; } catch (e) { $("copia").textContent = "Não consegui copiar"; }
+    };
+  }
+  function fechar() { $("det").classList.add("hidden"); document.body.style.overflow = ""; aberto = null; }
+  async function marcar(b, lancado) {
+    const bt = $(lancado ? "baixa" : "reabre"); bt.disabled = true; bt.textContent = "⏳ Salvando…";
+    try { await RV.rpc("quebra_bo_marcar", { p_id: b.id, p_lancado: lancado }); fechar(); await carregar(); if (window.Aviso && Aviso.checar) Aviso.checar(); }
+    catch (e) { bt.disabled = false; bt.textContent = e.rede ? "Sem internet, tente de novo" : (e.message || "Erro, tente de novo"); }
+  }
+  $("seg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { filtro = b.dataset.s; desenhar(); } });
+  $("cards").addEventListener("click", (e) => { const b = e.target.closest(".bo"); if (b) abrir(+b.dataset.id); });
+  $("det").addEventListener("click", (e) => { if (e.target === $("det")) fechar(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && aberto) fechar(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !aberto) carregar(); });
+  carregar();
+})();
+</script>
+</body>
+</html>

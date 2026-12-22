@@ -7,6 +7,19 @@
   const perfil = () => { try { return RV.logado() ? RV.perfilCache() : null; } catch (e) { return null; } };
   const ehConferente = () => { const p = perfil(); return !!p && (p.admin || (p.acessos || []).includes("conferente")); };
 
+  /* ---------- B.O de quebra pendentes (bolinha [data-qb-badge], bipe quando chega novo) ---------- */
+  const QB = "qb_pend_v1";
+  function pintarQB(n) {
+    document.querySelectorAll("[data-qb-badge]").forEach((el) => { el.textContent = n > 99 ? "99+" : String(n); el.classList.toggle("hidden", !n); });
+  }
+  async function checarQB() {
+    if (!ehConferente()) return;
+    let n; try { n = await RV.rpc("quebra_bo_contar"); } catch (e) { return; }
+    n = +n || 0;
+    const ant = lerLS(QB); gravarLS(QB, String(n)); pintarQB(n);
+    if (ant !== null && n > +ant) { bipe(); window.dispatchEvent(new CustomEvent("qb-novo", { detail: n })); }
+  }
+
   /* ---------- bolinha ---------- */
   let ultimoVisto = +(lerLS(VISTO) || 0), primeira = true, timer = null;
   function pintar(n) {
@@ -24,6 +37,7 @@
   // repinta com o último número guardado (a tela inicial se redesenha várias vezes)
   function repintar() {
     try { const c = JSON.parse(lerLS(CONT) || "null"); if (c) { pintarSino(c.nao_lidas || 0); if (ehConferente()) pintar(c.pend || 0); } } catch (e) {}
+    if (ehConferente()) pintarQB(+(lerLS(QB) || 0));
   }
   function bipe() {
     try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
@@ -41,6 +55,7 @@
   }
   async function checar() {
     if (!perfil()) return null;
+    checarQB();
     let r;
     try { r = await RV.rpc("notif_contar"); } catch (e) { return null; }
     if (!r) return null;

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d24">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Quebra</title>
+<link rel="stylesheet" href="ocorr.css">
+<script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir=""></script>
+<style>
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.areas button{padding:16px 6px;border-radius:12px;border:2px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:15px;font-weight:700}
+.areas button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
+.areas.err button{border-color:#e03e3e}
+#obs{min-height:64px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Início</a>
+  <div id="tela">
+    <div class="ico">💥</div>
+    <h1>Quebra</h1>
+    <p class="sub">Onde aconteceu e quais produtos quebraram. A quantidade é em caixas.</p>
+
+    <div class="sec">De onde veio a quebra?</div>
+    <div class="areas" id="areas">
+      <button type="button" data-a="retorno">Retorno de rota</button>
+      <button type="button" data-a="empurrada">Empurrada</button>
+      <button type="button" data-a="carregamento">Carregamento</button>
+    </div>
+
+    <div class="sec">Produtos quebrados <small>caixas</small></div>
+    <div id="qb"></div>
+
+    <div id="fo" style="margin-top:6px"></div>
+    <div class="field"><label for="obs">Observação <small>(opcional)</small></label><textarea id="obs" rows="2" maxlength="500" placeholder="Ex.: caiu da paleteira no corredor 3"></textarea></div>
+
+    <div class="callout red hidden" id="erro"><p id="erroTxt"></p></div>
+    <div style="margin-top:22px"><button class="btn primary big" type="button" id="enviar">✅ Registrar quebra</button></div>
+    <p class="sub" style="margin-top:10px;font-size:13px">Data, hora, turno e o seu nome entram sozinhos.</p>
+  </div>
+
+  <div id="ok" class="hidden" style="text-align:center">
+    <div class="ico">✅</div>
+    <h1>Quebra registrada</h1>
+    <p class="sub" id="okTxt"></p>
+    <div style="margin-top:18px"><button class="btn primary big" type="button" id="nova">➕ Registrar outra quebra</button></div>
+    <div style="margin-top:10px"><a class="btn big" href="index.html">Voltar ao início</a></div>
+  </div>
+</div>
+<script src="produtos-fonte.js"></script>
+<script src="quebra.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const Q = Quebra.montar($("qb"), { causador: "opcional" }), FO = Quebra.fotos($("fo"));
+  let area = "", fotosEnviadas = null; // se o envio do B.O falhar depois das fotos, não reenvia as fotos
+  const erro = (t) => { $("erro").classList.toggle("hidden", !t); $("erroTxt").textContent = t || ""; };
+  $("areas").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-a]"); if (!b) return;
+    area = b.dataset.a; $("areas").classList.remove("err");
+    $("areas").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  });
+  $("enviar").addEventListener("click", async () => {
+    erro("");
+    $("areas").classList.toggle("err", !area);
+    if (!area) return erro("Escolha de onde veio a quebra.");
+    if (Q.vazio()) return erro("Adicione pelo menos um produto.");
+    const v = Q.validar(); if (v) return erro(v);
+    const btn = $("enviar"); btn.disabled = true; btn.textContent = "⏳ Registrando…";
+    try {
+      const itens = Q.itens(), arqs = FO.arquivos();
+      if (arqs.length && !fotosEnviadas) fotosEnviadas = await Quebra.enviarFotos(arqs, (i, t) => { btn.textContent = "⏳ Enviando foto " + i + " de " + t + "…"; });
+      btn.textContent = "⏳ Registrando…";
+      await Quebra.registrarBO(area, itens, Q.causador(), $("obs").value.trim(), fotosEnviadas || []);
+      fotosEnviadas = null;
+      const cx = itens.reduce((s, i) => s + i.caixas, 0);
+      $("okTxt").textContent = Quebra.ROTULO[area] + " · " + itens.length + " produto(s) · " + cx + " caixa(s)" + (arqs.length ? " · " + arqs.length + " foto(s)" : "") + ". O conferente foi avisado para lançar no WMS.";
+      $("tela").classList.add("hidden"); $("ok").classList.remove("hidden"); window.scrollTo({ top: 0 });
+    } catch (e) {
+      erro(e.rede ? "Sem internet. Seus dados continuam na tela, tente novamente." : (e.message || "Não foi possível registrar.") + " Seus dados continuam na tela.");
+    } finally { btn.disabled = false; btn.textContent = "✅ Registrar quebra"; }
+  });
+  $("nova").addEventListener("click", () => {
+    Q.limpar(); FO.limpar(); $("obs").value = ""; area = ""; $("areas").querySelectorAll("button").forEach((x) => x.classList.remove("on"));
+    $("ok").classList.add("hidden"); $("tela").classList.remove("hidden"); window.scrollTo({ top: 0 });
+  });
+})();
+</script>
+</body>
+</html>

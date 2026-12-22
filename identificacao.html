@@ -36,6 +36,13 @@
   .totbar .n{flex:1;font-size:15px}
   .totbar .n b{font-size:20px}
   .hint{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{padding:8px 12px;border-radius:99px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+  .qbox{display:flex;gap:8px;align-items:center}.qbox button{width:56px;height:52px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:26px;cursor:pointer}
+  .qbox input{flex:1;text-align:center;font-size:26px;font-weight:800;height:52px}
+  .btn.big{padding:16px;font-size:17px}
+  .turnoBox,.histBox{margin-top:10px;font-size:13px;color:var(--muted)}.turnoBox summary,.histBox summary{cursor:pointer;padding:8px 0}
+  .histBox summary{font-size:15px;font-weight:700;color:var(--text);margin-top:14px}
 #folha{display:none}
 @page{size:A4;margin:0}
 @media print{body>*:not(#folha){display:none!important}#folha{display:block}#folha img{display:block;width:210mm;height:297mm;page-break-after:always}#folha img:last-child{page-break-after:auto}}
@@ -46,41 +53,40 @@
   <a class="back" href="conferente.html">← Conferente</a>
   <div class="ico">🏷️</div>
   <h1>Identificação</h1>
-  <p class="sub">Registre os pallets da carreta com o vencimento de cada um e gere as etiquetas.</p>
+  <p class="sub">Preencha a carga, adicione os pallets e imprima.</p>
 
-  <div class="sec">1. Carreta</div>
-  <div class="field" id="fFab">
-    <label for="fabrica">Fábrica</label>
-    <select id="fabrica"><option value="">Carregando…</option></select>
+  <div class="sec">1. Carga</div>
+  <div class="grid2">
+    <div class="field" id="fFab"><label for="fabrica">Fábrica</label><select id="fabrica"><option value="">Carregando…</option></select></div>
+    <div class="field"><label for="operador">Operador</label><select id="operador"><option value="">Escolher operador…</option></select></div>
   </div>
   <div class="grid2" style="margin-top:10px">
     <div class="field"><label for="nf">NF / Pedido</label><input id="nf" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 1393031"></div>
     <div class="field"><label for="placa">Placa</label><input id="placa" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="ABC1D23"></div>
   </div>
-  <div class="field" style="margin-top:10px"><label for="operador">Operador</label><select id="operador"><option value="">Escolher operador…</option></select></div>
-  <div class="grid2" style="margin-top:10px">
-    <div class="field"><label for="turno">Turno</label>
+  <div class="field" style="margin-top:10px"><label>WMS</label>
+    <div class="seg" id="wms"><button type="button" class="on" data-v="OK">OK</button><button type="button" data-v="NOK">NOK</button></div></div>
+  <details class="turnoBox"><summary>Turno: <b id="turnoTxt">automático</b> · data e hora entram sozinhas · <u>mudar</u></summary>
+    <div class="field" style="margin-top:8px"><label for="turno">Turno</label>
       <select id="turno"><option value="auto">Automático</option><option>Turno A</option><option>Turno B</option><option>Turno C</option></select>
       <span class="hint" id="turnoAuto"></span></div>
-    <div class="field"><label>WMS</label>
-      <div class="seg" id="wms"><button type="button" class="on" data-v="OK">OK</button><button type="button" data-v="NOK">NOK</button></div></div>
-  </div>
-  <p class="hint" style="margin:8px 0 0">Data e hora entram sozinhas na etiqueta, e o conferente é o seu login.</p>
+  </details>
 
-  <div class="sec">2. Pallets <small>vale um por vencimento</small></div>
+  <div class="sec">2. Pallets <small>um item por vencimento</small></div>
   <div class="field" id="fProd">
     <label for="busca">Produto (código ou nome)</label>
     <input id="busca" type="text" autocomplete="off" placeholder="Ex.: 34608 ou skol lata 350">
   </div>
+  <div id="recentes" class="chips hidden"></div>
   <div id="sug" class="sug hidden"></div>
   <div id="pick" class="pick hidden"></div>
-  <div class="grid2" style="margin-top:10px">
-    <div class="field" id="fVenc"><label for="venc">Vencimento</label><input id="venc" type="text" inputmode="numeric" autocomplete="off" placeholder="150627 ou 15/06/27"><span class="hint" id="vencOk">dd/mm/aa</span></div>
-    <div class="field"><label for="qtd">Quantidade de pallets</label><input id="qtd" type="number" inputmode="numeric" min="1" max="500" value="1"></div>
-  </div>
+  <div class="field" id="fVenc" style="margin-top:10px"><label for="venc">Vencimento</label><input id="venc" type="text" inputmode="numeric" autocomplete="off" placeholder="150627 ou 15/06/27" style="font-size:22px;font-weight:700"><span class="hint" id="vencOk">dd/mm/aa</span>
+    <div id="vencRep" class="chips hidden"></div></div>
+  <div class="field" style="margin-top:10px"><label for="qtd">Quantidade de pallets</label>
+    <div class="qbox"><button type="button" id="qMenos">−</button><input id="qtd" type="number" inputmode="numeric" min="1" max="500" value="1"><button type="button" id="qMais">＋</button></div>
+    <div class="chips"><button type="button" class="chip" data-q="5">5</button><button type="button" class="chip" data-q="10">10</button><button type="button" class="chip" data-q="14">14</button><button type="button" class="chip" data-q="28">28</button></div></div>
   <div class="callout red hidden" id="erro"><p id="erroTxt"></p></div>
-  <div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="add">＋ Adicionar à lista</button></div>
-  <p class="hint">Depois de adicionar, o produto e a data ficam preenchidos: para outro pallet igual é só tocar em adicionar de novo, ou usar o + na lista.</p>
+  <div class="row" style="margin-top:10px"><button class="btn primary big" type="button" id="add" style="width:100%">＋ Adicionar à carga</button></div>
 
   <div class="sec">Lista da carreta <small id="resumo"></small></div>
   <div class="list" id="lista"><div class="empty">Nenhum pallet adicionado.</div></div>
@@ -88,8 +94,8 @@
   <div class="callout yellow hidden" id="aviso"><p id="avisoTxt"></p></div>
   <div class="totbar">
     <div class="n"><b id="totP">0</b> pallets · <b id="totF">0</b> folhas</div>
-    <button class="btn" type="button" id="limpar">Limpar</button>
-    <button class="btn primary" type="button" id="gerar">🖨️ Gerar etiquetas</button>
+    <button class="btn" type="button" id="limpar">Nova carga</button>
+    <button class="btn primary" type="button" id="gerar">🖨️ Imprimir etiquetas</button>
   </div>
 
   <div class="callout green hidden" id="pronto">
@@ -102,8 +108,8 @@
     </div>
   </div>
 
-  <div class="sec">Últimas carretas</div>
-  <div class="list" id="hist"><div class="empty">Carregando…</div></div>
+  <details class="histBox"><summary>Últimas carretas (reimprimir)</summary>
+  <div class="list" id="hist"><div class="empty">Carregando…</div></div></details>
 </div>
 
 <script src="ocorr.js"></script>
@@ -209,6 +215,25 @@
   });
   $("busca").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if (ultimaBusca.length) escolher(ultimaBusca[0]); $("venc").focus(); } });
   $("sug").addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) { escolher(ultimaBusca[+b.dataset.i]); $("venc").focus(); } });
+  /* produtos usados recentemente (atalho) */
+  const CK_REC = "ident_recentes_v1";
+  function recentes(novo) {
+    let l = []; try { l = JSON.parse(localStorage.getItem(CK_REC) || "[]"); } catch (e) {}
+    if (novo) { l = [novo].concat(l.filter((x) => x[0] !== novo[0])).slice(0, 8); try { localStorage.setItem(CK_REC, JSON.stringify(l)); } catch (e) {} }
+    const b = $("recentes"); b.classList.toggle("hidden", !l.length);
+    b.innerHTML = l.map((p, i) => `<button type="button" class="chip" data-r="${i}">${esc(p[0])} · ${esc(String(p[1]).slice(0, 22))}</button>`).join("");
+    b._l = l;
+  }
+  $("recentes").addEventListener("click", (e) => { const c = e.target.closest("button[data-r]"); if (c) { escolher($("recentes")._l[+c.dataset.r]); $("venc").focus(); } });
+  recentes();
+  /* vencimento anterior e quantidade por toque */
+  let ultimoVenc = null;
+  function vencRep() { const b = $("vencRep"); b.classList.toggle("hidden", !ultimoVenc); b.innerHTML = ultimoVenc ? `<button type="button" class="chip" id="repVenc">↺ mesma de antes · ${fmt(deIso(ultimoVenc))}</button>` : ""; }
+  $("vencRep").addEventListener("click", (e) => { if (e.target.closest("#repVenc")) { $("venc").value = fmt(deIso(ultimoVenc)); $("venc").dispatchEvent(new Event("input")); } });
+  const setQ = (n) => { $("qtd").value = String(Math.max(1, Math.min(500, n))); };
+  $("qMenos").onclick = () => setQ((parseInt($("qtd").value, 10) || 1) - 1);
+  $("qMais").onclick = () => setQ((parseInt($("qtd").value, 10) || 1) + 1);
+  document.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => setQ(+b.dataset.q)));
   function escolher(p) {
     escolhido = { cod: p[0], nome: p[1] };
     $("sug").classList.add("hidden"); $("busca").value = "";
@@ -248,7 +273,7 @@
     const ja = itens.find((i) => i.cod === escolhido.cod && i.venc === v);
     if (ja) ja.qtd = Math.min(500, ja.qtd + q);
     else itens.push({ cod: escolhido.cod, nome: escolhido.nome, venc: v, qtd: q });
-    $("qtd").value = "1";
+    $("qtd").value = "1"; ultimoVenc = v; vencRep(); recentes([escolhido.cod, escolhido.nome]);
     marcarMudou(); desenhar();
   });
   $("lista").addEventListener("click", (e) => {
@@ -452,7 +477,7 @@
       const bytes = await montarPdf(c);
       mostrarPdf(bytes, "etiquetas-" + (c.placa || "carreta") + "-" + Date.now().toString(36) + ".pdf", total() + " pallet(s): " + (total() * c.porPallet) + " etiqueta(s) em " + folhas(total(), c.porPallet) + " folha(s) A4." + msgReg);
     } catch (e) { aviso("Não consegui gerar o PDF: " + (e.message || "erro")); }
-    btn.disabled = false; btn.textContent = "🖨️ Gerar etiquetas";
+    btn.disabled = false; btn.textContent = "🖨️ Imprimir etiquetas";
   });
   function aviso(t) { $("avisoTxt").textContent = t; $("aviso").classList.remove("hidden"); }
 

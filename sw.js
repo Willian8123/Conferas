@@ -1,6 +1,6 @@
 // Service worker: deixa o app funcionar offline.
 // Ao alterar qualquer arquivo, aumente a versão abaixo para o celular atualizar.
-const VERSION = "rotinas-v58";
+const VERSION = "rotinas-v61";
 const FILES = [
   "./",
   "./index.html",
@@ -33,6 +33,9 @@ const FILES = [
   "./acesso.js",
   "./rv-admin.html",
   "./rv.css",
+  "./tema.css",
+  "./inicio.js",
+  "./rotinas-dados.js",
   "./rv.js",
   "./rv-config.js",
   "./rv-planilha.js",

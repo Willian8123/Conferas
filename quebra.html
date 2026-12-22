@@ -11,7 +11,7 @@
 <script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir=""></script>
 <style>
 .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.areas button{padding:16px 6px;border-radius:12px;border:2px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:15px;font-weight:700}
+.areas button{padding:14px 6px;border-radius:12px;border:2px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:15px;font-weight:700}
 .areas button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
 .areas.err button{border-color:#e03e3e}
 #obs{min-height:64px}
@@ -27,9 +27,12 @@
 
     <div class="sec">De onde veio a quebra?</div>
     <div class="areas" id="areas">
-      <button type="button" data-a="retorno">Retorno de rota</button>
-      <button type="button" data-a="empurrada">Empurrada</button>
       <button type="button" data-a="carregamento">Carregamento</button>
+      <button type="button" data-a="picking">Picking</button>
+      <button type="button" data-a="empurrada">Empurrada</button>
+      <button type="button" data-a="estoque">Estoque</button>
+      <button type="button" data-a="mariamole">Maria Mole</button>
+      <button type="button" data-a="retorno">Retorno de Rota</button>
     </div>
 
     <div class="sec">Produtos quebrados <small>caixas</small></div>

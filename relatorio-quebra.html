@@ -76,7 +76,7 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
     <div class="g"><label>Atalho</label>
       <div class="seg" id="atalhos"><button type="button" data-p="7">7 dias</button><button type="button" data-p="30">30 dias</button><button type="button" data-p="mes">Este mês</button><button type="button" data-p="ant">Mês passado</button></div></div>
     <div class="g"><label>Área</label>
-      <div class="seg" id="areas"><button type="button" data-a="">Todas</button><button type="button" data-a="retorno">Retorno</button><button type="button" data-a="empurrada">Empurrada</button><button type="button" data-a="carregamento">Carregamento</button></div></div>
+      <div class="seg" id="areas"><button type="button" data-a="">Todas</button><button type="button" data-a="carregamento">Carregamento</button><button type="button" data-a="picking">Picking</button><button type="button" data-a="empurrada">Empurrada</button><button type="button" data-a="estoque">Estoque</button><button type="button" data-a="mariamole">Maria Mole</button><button type="button" data-a="retorno">Retorno de Rota</button></div></div>
     <div class="g"><label for="fTurno">Turno</label><select id="fTurno"><option value="">Todos</option><option>A</option><option>B</option><option>C</option></select></div>
     <div class="g"><label for="fFab">Fábrica</label><select id="fFab"><option value="">Todas</option></select></div>
     <div class="g grow"><label for="fBusca">Buscar</label><input id="fBusca" type="search" placeholder="Produto, código, quem causou…" autocomplete="off"></div>
@@ -88,9 +88,9 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const ROT = { retorno: "Retorno de rota", empurrada: "Empurrada", carregamento: "Carregamento" };
-  const COR = { retorno: "var(--c1)", empurrada: "var(--c2)", carregamento: "var(--c3)" };
-  const ORDEM = ["retorno", "empurrada", "carregamento"];
+  const ROT = { carregamento: "Carregamento", picking: "Picking", empurrada: "Empurrada", estoque: "Estoque", mariamole: "Maria Mole", retorno: "Retorno de Rota" };
+  const COR = { carregamento: "#5b8def", picking: "#9b7cf0", empurrada: "#e5a62e", estoque: "#3fb0a0", mariamole: "#e86aa5", retorno: "#e5645a" };
+  const ORDEM = ["carregamento", "picking", "empurrada", "estoque", "mariamole", "retorno"];
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const p2 = (n) => String(n).padStart(2, "0"), ymd = (d) => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
   const br = (s) => s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4);
@@ -152,10 +152,10 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
     const chaves = [];
     if (porMes) { const a = dt(de); const c = new Date(a.getFullYear(), a.getMonth(), 1); while (c <= dt(ate)) { chaves.push(c.getFullYear() + "-" + p2(c.getMonth() + 1)); c.setMonth(c.getMonth() + 1); } }
     else for (let i = 0; i < dias; i++) chaves.push(ymd(new Date(dt(de).getTime() + i * 864e5)));
-    const m = new Map(chaves.map((k) => [k, { retorno: 0, empurrada: 0, carregamento: 0 }]));
+    const m = new Map(chaves.map((k) => [k, { carregamento: 0, picking: 0, empurrada: 0, estoque: 0, mariamole: 0, retorno: 0 }]));
     f.forEach((x) => { const k = porMes ? x.data.slice(0, 7) : x.data, o = m.get(k); if (o && o[x.origem] != null) o[x.origem] += +x.caixas || 0; });
     const W = Math.max(280, ($("gr") ? $("gr").clientWidth : 640)), H = 230, L = 38, B = 24, T = 8, R = 6, iw = W - L - R, ih = H - T - B;
-    const tot = chaves.map((k) => { const o = m.get(k); return o.retorno + o.empurrada + o.carregamento; });
+    const tot = chaves.map((k) => { const o = m.get(k); return ORDEM.reduce((s, a) => s + o[a], 0); });
     const mx = Math.max(1, ...tot), passo = mx <= 5 ? 1 : mx <= 10 ? 2 : mx <= 25 ? 5 : mx <= 50 ? 10 : mx <= 100 ? 20 : mx <= 250 ? 50 : mx <= 500 ? 100 : Math.pow(10, Math.floor(Math.log10(mx)));
     const topoY = Math.ceil(mx / passo) * passo, bw = iw / chaves.length, larg = Math.max(2, Math.min(34, bw * 0.68));
     let s = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="Caixas quebradas por ' + (porMes ? "mês" : "dia") + '">';
@@ -192,7 +192,7 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
       '<div class="card kpi"><h2>Maior origem</h2><div class="v" style="font-size:24px;padding-top:4px">' + (tot && lider[1] ? ROT[lider[0]] : "—") + '</div><div class="d">' + (tot && lider[1] ? pct(lider[1], tot) + "% das caixas (" + num(lider[1]) + ")" : "Sem quebras") + "</div></div>" +
 
       '<div class="card s8"><h2>Caixas por ' + (dias > 62 ? "mês" : "dia") + '</h2><div class="lg">' + ORDEM.map((a) => '<span><i style="background:' + COR[a] + '"></i>' + ROT[a] + "</span>").join("") + '</div><div id="gr">' + "</div></div>" +
-      '<div class="card s4"><h2>De onde vem a quebra <small>clique para filtrar</small></h2>' + ranking(porArea.filter((x) => x[1] > 0 || tot === 0), tot, 3, { nome: (k) => ROT[k], clk: (k) => k, cor: (k) => COR[k] }) + "</div>" +
+      '<div class="card s4"><h2>De onde vem a quebra <small>clique para filtrar</small></h2>' + ranking(porArea.filter((x) => x[1] > 0 || tot === 0), tot, 6, { nome: (k) => ROT[k], clk: (k) => k, cor: (k) => COR[k] }) + "</div>" +
 
       '<div class="card s6"><h2>Produtos que mais quebram</h2>' + ranking(prods, tot, 10, { nome: (k) => k.replace("\u0001", " · ") }) + "</div>" +
       '<div class="card s6"><h2>Quem causou</h2>' + ranking(caus, tot, 10, { mut: (k) => k === "Não informado", cor: (k) => (k === "Não informado" ? "#4a587c" : "var(--c2)") }) + "</div>" +

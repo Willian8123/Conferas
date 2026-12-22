@@ -23,7 +23,7 @@
       <div><b>Novo alerta</b><span>Registrar e abrir o e-mail pronto para enviar</span></div>
       <span class="go">›</span>
     </a>
-    <a class="item" href="fabricas.html">
+    <a class="item hidden" id="itFab" href="fabricas.html">
       <span class="e">🏭</span>
       <div><b>Cadastro de fábricas</b><span id="cnt">Nome e e-mail de cada fábrica</span></div>
       <span class="go">›</span>
@@ -32,6 +32,9 @@
 </div>
 <script src="ocorr.js"></script>
 <script>
+  // Só o Controle e o administrador cadastram fábricas.
+  (function () { const p = RV.perfilCache(); if (p && (p.admin || (p.acessos || []).includes("controle"))) document.getElementById("itFab").classList.remove("hidden"); })();
+  window.addEventListener("acesso-ok", () => { const p = RV.perfilCache(); document.getElementById("itFab").classList.toggle("hidden", !(p && (p.admin || (p.acessos || []).includes("controle")))); });
   const el = document.getElementById("cnt");
   function mostra(n) { el.textContent = n === 0 ? "Nenhuma fábrica cadastrada ainda" : n + (n === 1 ? " fábrica cadastrada" : " fábricas cadastradas"); }
   mostra(Ocorr.lerCache().length);

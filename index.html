@@ -16,58 +16,41 @@
 <link rel="stylesheet" href="paginas.css">
 <link rel="stylesheet" href="rv.css">
 <link rel="stylesheet" href="feed.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tema.css">
 </head>
-<body>
-<div class="wrap wrap-menu">
-  <header class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <img class="hero-logo" src="titulo-embu.webp" alt="Embu Excelente" width="640" height="278">
-    <h1 class="sr">Embu Excelente</h1>
-    <p class="hero-sub">CDD Embu · Escolha uma opção</p>
+<body class="nvbody">
+<div class="nv">
+  <header class="nv-top">
+    <img class="nv-logo" src="titulo-embu.webp" alt="Embu Excelente" width="126" height="54">
+    <div class="nv-q" id="quem"></div>
   </header>
+  <h1 class="nv-hello">Fala, <span id="nome">…</span>.<br><em>O CDD hoje.</em></h1>
 
-  <div class="quem" id="quem"></div>
-
-  <div class="portas">
-    <a class="porta marca brahma" href="feed.html" id="portaFeed">
-      <span class="gar"><img src="garrafa-brahma.webp" alt="" width="60" height="232"></span>
-      <div><b>Feed <span class="dotnovo hidden" id="feedNovo"></span></b><span>Avisos, enquetes e novidades do CDD</span></div>
-      <span class="go">›</span>
-    </a>
-    <a class="porta marca bud" href="conferente.html" data-perm="menuconf">
-      <span class="gar"><img src="garrafa-bud.webp" alt="" width="60" height="230"></span>
-      <div><b>Conferente <span class="dotnovo hidden" data-rec-badge></span> <span class="dotnovo hidden" data-qb-badge></span></b><span>Rotinas, produtos e recontagem</span></div>
-      <span class="go">›</span>
-    </a>
-    <a class="porta marca spaten" href="recontrole.html" data-perm="controle">
-      <span class="gar"><img src="garrafa-spaten.webp" alt="" width="60" height="232"></span>
-      <div><b>Controle</b><span>Enviar recontagem para os conferentes</span></div>
-      <span class="go">›</span>
-    </a>
-    <a class="porta" href="rv.html" data-perm="lobinho">
-      <span class="pi">📊</span>
-      <div><b>Lobinho</b><span>Minha RV: valores e indicadores do mês</span></div>
-      <span class="go">›</span>
-    </a>
-    <a class="porta marca cero" href="ocorrencias.html" data-perm="ocorrencias">
-      <span class="gar"><img src="garrafa-cero.webp" alt="" width="58" height="232"></span>
-      <div><b>Alerta Fábrica</b><span>Avisar a fábrica por e-mail com fotos</span></div>
-      <span class="go">›</span>
-    </a>
-    <a class="porta" href="quebra.html">
-      <span class="pi">💥</span>
-      <div><b>Quebra</b><span>Registrar quebra de produto</span></div>
-      <span class="go">›</span>
-    </a>
-    <a class="porta" href="relatorio-quebra.html" data-perm="controle">
-      <span class="pi">📉</span>
-      <div><b>Relatório de quebra</b><span>De onde vem a quebra, por produto e fábrica</span></div>
-      <span class="go">›</span>
-    </a>
+  <div class="nv-busca">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="bq" type="search" autocomplete="off" placeholder="Buscar rotina ou aba…" aria-label="Buscar rotina ou aba">
+    <div class="nv-res hidden" id="br"></div>
   </div>
+
   <div id="avisoCard"></div>
-  <div class="callout yellow hidden" id="semNada"><span class="ci">ℹ️</span><p>O seu login ainda não tem acesso a nenhuma área. Peça ao administrador para liberar.</p></div>
-  <p class="rvsmall" id="admLink" style="display:none;margin-top:18px"><a href="rv-admin.html">🛠️ Painel do administrador</a></p>
+
+  <a class="nv-card hidden" id="nvQuebra" href="relatorio-quebra.html"></a>
+
+  <div class="nv-sqs" id="portas">
+    <a class="nv-sq" style="--t:#a50f2a" href="conferente.html" data-perm="conferente"><span class="bds"><span class="dotnovo hidden" data-rec-badge></span><span class="dotnovo hidden" data-qb-badge></span></span><img src="garrafa-bud.webp" alt="" width="60" height="230"><b>Conferente</b></a>
+    <a class="nv-sq" style="--t:#f5c518" href="ocorrencias.html" data-perm="ocorrencias"><img src="garrafa-cero.webp" alt="" width="58" height="232"><b>Alerta Fábrica</b></a>
+    <a class="nv-sq" href="quebra.html" data-ic="plus"><b>Quebra</b></a>
+    <a class="nv-sq" style="--t:#e4401b" href="feed.html" id="portaFeed"><span class="bds"><span class="dotnovo hidden" id="feedNovo"></span></span><img src="garrafa-brahma.webp" alt="" width="60" height="232"><b>Feed</b></a>
+    <a class="nv-sq" style="--t:#1f8a3b" href="recontrole.html" data-perm="controle"><img src="garrafa-spaten.webp" alt="" width="60" height="232"><b>Controle</b></a>
+    <a class="nv-sq" href="relatorio-quebra.html" data-perm="controle" data-ic="chart"><b>Relatório de quebra</b></a>
+    <a class="nv-sq" href="identificacao.html" data-perm="identificacao" data-ic="tag"><b>Identificação</b></a>
+    <a class="nv-sq" href="produtos.html" data-perm="conferente" data-ic="book"><b>Produtos</b></a>
+    <a class="nv-sq" href="rv.html" data-perm="lobinho" data-ic="chart2"><b>Lobinho</b></a>
+    <a class="nv-sq" href="rv-admin.html" data-perm="admin" data-ic="shield"><b>Painel do administrador</b></a>
+  </div>
+  <div class="callout yellow hidden" id="semNada" style="margin-top:14px"><span class="ci">ℹ️</span><p>O seu login ainda não tem acesso a nenhuma área. Peça ao administrador para liberar.</p></div>
 </div>
 <script src="rv-config.js"></script>
 <script src="rv.js"></script>
@@ -75,54 +58,7 @@
 <script src="conta.js"></script>
 <script src="util.js"></script>
 <script src="aviso.js"></script>
-<script>
-(function () {
-  const $ = (id) => document.getElementById(id);
-  const esc = RV.esc;
-  const portas = Array.from(document.querySelectorAll(".porta"));
-  portas.forEach((a) => { a.dataset.dest = a.getAttribute("href"); });
-
-  function pode(p, perm) {
-    if (!perm || p.admin) return true;
-    const a = p.acessos || [];
-    if (perm === "menuconf") return a.includes("conferente") || a.includes("identificacao");
-    return a.includes(perm);
-  }
-  function desenhar() {
-    const p = RV.logado() ? RV.perfilCache() : null;
-    if (p) {
-      const img = Foto.minha();
-      $("quem").innerHTML = '<span class="qn"><button class="avbtn" id="bFoto" type="button" aria-label="Minha foto">' + Foto.avatar(p.nome, img) + (img ? "" : '<span class="cam" aria-hidden="true">📷</span>') + '</button><span>Olá, <b>' + esc(p.nome.trim().split(/\s+/)[0]) + '</b></span></span><span class="qbt"><a class="btn mini sino" href="notificacoes.html" aria-label="Notificações">🔔<span class="dotnovo hidden" data-sino-badge></span></a> <button class="btn mini" id="bSenha" type="button">🔑 Senha</button> <button class="btn mini" id="bSair" type="button">Sair</button></span>';
-      $("bSenha").addEventListener("click", () => Conta.abrirSenha());
-      $("bFoto").addEventListener("click", () => Foto.abrir(desenhar));
-      $("bSair").addEventListener("click", async () => { await RV.sair(); location.replace("entrar.html"); });
-    } else {
-      if (!RV.logado()) { location.replace("entrar.html"); return; }
-      $("quem").innerHTML = '<span>Carregando…</span>';
-    }
-    portas.forEach((a) => {
-      const liberada = !!p && pode(p, a.getAttribute("data-perm"));
-      a.style.display = p && !liberada ? "none" : "";
-      a.setAttribute("href", p ? a.dataset.dest : "entrar.html?volta=" + encodeURIComponent(a.dataset.dest));
-    });
-    $("semNada").classList.toggle("hidden", !(p && portas.filter((a) => a.id !== "portaFeed").every((a) => a.style.display === "none")));
-    $("admLink").style.display = p && p.admin ? "block" : "none";
-    if (window.Aviso && p) { Aviso.cartao($("avisoCard")); Aviso.repintar(); }
-  }
-  desenhar();
-  // atualiza o perfil em segundo plano (os acessos podem ter mudado)
-  // bolinha de "novos" no Feed (pergunta só um número ao servidor)
-  function feedNovidades() {
-    if (!RV.logado()) { $("feedNovo").classList.add("hidden"); return; }
-    RV.rpc("feed_novidades", { p_desde: +(localStorage.getItem("feed_visto_v1") || 0) }).then((r) => {
-      const n = r && r.qtd || 0; $("feedNovo").textContent = n > 9 ? "9+" : n; $("feedNovo").classList.toggle("hidden", !n);
-    }).catch(() => {});
-  }
-  feedNovidades();
-  if (RV.logado()) RV.meuPerfil().then(desenhar).then(() => Foto.sincronizar()).then(desenhar).catch((e) => {
-    if (e.status === 400 || e.status === 401 || e.status === 403) RV.sair().then(desenhar);
-  });
-})();
-</script>
+<script src="rotinas-dados.js"></script>
+<script src="inicio.js"></script>
 </body>
 </html>

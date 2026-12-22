@@ -25,7 +25,7 @@
       <label for="fab">Enviar para</label>
       <select id="fab"></select>
     </div>
-    <div class="callout blue hidden" id="semFab"><p>Nenhuma fábrica cadastrada. <a href="fabricas.html">Cadastrar fábrica →</a></p></div>
+    <div class="callout blue hidden" id="semFab"><p>Nenhuma fábrica cadastrada. <span id="semFabLink" class="hidden"><a href="fabricas.html">Cadastrar fábrica →</a></span><span id="semFabMsg">Peça ao Controle ou ao administrador para cadastrar.</span></p></div>
 
     <div class="sec">Dados do alerta</div>
     <div class="grid">
@@ -42,7 +42,7 @@
       <span class="hint" id="cont">0 caracteres</span>
     </div>
 
-    <div class="sec">Quebra <small>opcional · em caixas · entra na Empurrada</small></div>
+    <div class="sec">Quebra <small>opcional · em caixas · vai para o conferente, não vai no e-mail</small></div>
     <div id="qb"></div>
 
     <div class="sec">Evidências <small id="evInfo"></small></div>
@@ -117,6 +117,7 @@
       l.map((f) => `<option value="${Ocorr.esc(f.id)}">${Ocorr.esc(f.nome)}</option>`).join("");
     if (atual && l.some((f) => f.id === atual)) $("fab").value = atual;
     $("semFab").classList.toggle("hidden", l.length > 0);
+    { const p = RV.perfilCache(), pode = !!(p && (p.admin || (p.acessos || []).includes("controle"))); $("semFabLink").classList.toggle("hidden", !pode); $("semFabMsg").classList.toggle("hidden", pode); }
     return l;
   }
   let rascFab = null;
@@ -284,12 +285,12 @@
     if (!quebraPend) { st.classList.add("hidden"); $("rowQuebra").classList.add("hidden"); return; }
     st.className = "callout blue"; tx.textContent = "⏳ Registrando a quebra no relatório…"; $("rowQuebra").classList.add("hidden");
     try {
-      const n = await Quebra.registrar("empurrada", quebraPend.fab, quebraPend.prot, quebraPend.itens, quebraPend.causa);
+      await Quebra.registrarBO("empurrada", quebraPend.itens, quebraPend.causa, quebraPend.desc, quebraPend.fotos, quebraPend.fab, quebraPend.prot);
       const cx = quebraPend.itens.reduce((s, i) => s + i.caixas, 0);
-      st.className = "callout green"; tx.textContent = "✅ Quebra registrada no relatório: " + (n || quebraPend.itens.length) + " produto(s), " + cx + " caixa(s).";
+      st.className = "callout green"; tx.textContent = "✅ Quebra registrada: " + quebraPend.itens.length + " produto(s), " + cx + " caixa(s). O conferente foi avisado para lançar no WMS. (Esses dados não vão no e-mail.)";
       quebraPend = null; Q.limpar();
     } catch (e) {
-      st.className = "callout yellow"; tx.textContent = "⚠️ O alerta foi registrado, mas a quebra não subiu para o relatório" + (e.rede ? " (sem internet)." : ".") + " Toque para tentar de novo.";
+      st.className = "callout yellow"; tx.textContent = "⚠️ O alerta foi registrado, mas a quebra não chegou ao conferente" + (e.rede ? " (sem internet)." : ".") + " Toque para tentar de novo.";
       $("rowQuebra").classList.remove("hidden");
     }
   }
@@ -340,7 +341,7 @@
         corpo = m2.corpo; url = mailto(r, mSem, corpo);
       }
       // quebra: sobe para o relatório (só dados) depois que o alerta foi registrado
-      quebraPend = Q.vazio() ? null : { fab: fab.nome, prot: r.protocolo, itens: Q.itens(), causa: Q.causador() };
+      quebraPend = Q.vazio() ? null : { fab: fab.nome, prot: r.protocolo, itens: Q.itens(), causa: Q.causador(), desc: d.desc, fotos: caminhos.filter((c) => /\.(jpe?g|png|webp|gif)$/i.test(c)).map((c) => "evidencias/" + c) };
       registrarQuebra();
       ultimo = { id: r.id, url, texto: m.corpo, textoSem: mSem.corpo, para: r.para || [], cc: r.cc || [], assunto: m.assunto, arquivos: itens.map((i) => i.file) };
 

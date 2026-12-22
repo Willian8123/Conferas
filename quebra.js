@@ -3,7 +3,7 @@
 //   Q.itens(); Q.causador(); Q.validar(); Q.limpar();   await Quebra.registrar(origem, fabrica, referencia, itens, causador)
 (function () {
   const CK = "quebra_produtos_v1";
-  const ROTULO = { retorno: "Retorno de rota", empurrada: "Empurrada", carregamento: "Carregamento" };
+  const ROTULO = { carregamento: "Carregamento", picking: "Picking", empurrada: "Empurrada", estoque: "Estoque", mariamole: "Maria Mole", retorno: "Retorno de Rota" };
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   let lista = null, pessoas = null, nSeq = 0;
@@ -139,10 +139,11 @@
     }
     return caminhos;
   }
-  async function registrarBO(origem, itens, causador, obs, caminhos) {
+  async function registrarBO(origem, itens, causador, obs, caminhos, fabrica, ref) {
     const c = causador || {};
-    return RV.rpc("quebra_bo_registrar", { p_origem: origem, p_itens: itens, p_causador: c.nome || "", p_causador_mat: c.mat || "", p_obs: obs || "", p_fotos: caminhos || [] });
+    return RV.rpc("quebra_bo_registrar", { p_origem: origem, p_itens: itens, p_causador: c.nome || "", p_causador_mat: c.mat || "", p_obs: obs || "", p_fotos: caminhos || [], p_fabrica: fabrica || "", p_ref: ref || "" });
   }
-  const urlFoto = (cam) => RV.urlPublica("quebras", cam);
+  // fotos do B.O ficam na pasta "quebras"; as que vieram do Alerta Fábrica ficam na pasta "evidencias" (caminho começa com "evidencias/")
+  const urlFoto = (cam) => (cam.indexOf("evidencias/") === 0 ? RV.urlPublica("evidencias", cam.slice(11)) : RV.urlPublica("quebras", cam));
   window.Quebra = { montar, registrar, fotos, enviarFotos, registrarBO, urlFoto, ROTULO, esc };
 })();

@@ -42,7 +42,7 @@
       <span class="hint" id="cont">0 caracteres</span>
     </div>
 
-    <div class="sec">Quebra <small>opcional · em caixas · vai para o conferente, não vai no e-mail</small></div>
+    <div class="sec">Quebra <small>opcional · caixas inteiras · vai para o conferente, não vai no e-mail</small></div>
     <div id="qb"></div>
 
     <div class="sec">Evidências <small id="evInfo"></small></div>
@@ -278,7 +278,7 @@
       "&body=" + encodeURIComponent(corpo);
   }
 
-  const Q = Quebra.montar($("qb"), { causador: "opcional" });
+  const Q = Quebra.montar($("qb"), { causador: "opcional", medida: "caixa" });
   let quebraPend = null;
   async function registrarQuebra() {
     const st = $("quebraSt"), tx = $("quebraTxt");

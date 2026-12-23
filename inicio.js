@@ -98,7 +98,7 @@
       if (!Array.isArray(rows)) return;
       const corte = ymd(new Date(hoje.getTime() - 13 * 864e5));
       const atual = rows.filter((x) => x.data >= corte), ant = rows.filter((x) => x.data < corte);
-      const soma = (l) => l.reduce((s, x) => s + (+x.caixas || 0), 0);
+      const soma = (l) => l.reduce((s, x) => s + (+x.unidades || 0), 0), cxF = atual.reduce((s, x) => s + (+x.caixas || 0), 0);
       const tot = soma(atual), totA = soma(ant);
       const dias = Array.from({ length: 14 }, (_, i) => ymd(new Date(hoje.getTime() - (13 - i) * 864e5)));
       const por = dias.map((d) => atual.filter((x) => x.data === d));
@@ -110,7 +110,8 @@
       const top = Object.keys(AREAS).map((k) => [k, soma(atual.filter((x) => x.origem === k))]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
       const dif = totA ? Math.round(((tot - totA) / totA) * 100) : null;
       box.innerHTML = "<h3><span>Quebra · 14 dias</span><span>relatório ›</span></h3>" +
-        '<div class="nv-num">' + tot.toLocaleString("pt-BR") + "<small>caixas</small></div>" +
+        '<div class="nv-num">' + tot.toLocaleString("pt-BR") + "<small>unidades</small></div>" +
+        (cxF ? '<div class="nv-d">+ ' + cxF.toLocaleString("pt-BR") + " caixas da fábrica</div>" : "") +
         (dif == null ? "" : '<div class="nv-d ' + (dif > 0 ? "up" : "dn") + '">' + (dif > 0 ? "▲ " : dif < 0 ? "▼ " : "") + Math.abs(dif) + "% vs. 14 dias anteriores</div>") +
         '<div class="nv-bars">' + barras + "</div>" +
         (top.length ? '<div class="nv-leg">' + top.map((x) => '<span><i style="background:' + AREAS[x[0]][1] + '"></i>' + AREAS[x[0]][0] + " " + Math.round((x[1] / tot) * 100) + "%</span>").join("") + "</div>" : "");

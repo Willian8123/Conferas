@@ -76,6 +76,8 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
       <div class="dts"><input id="de" type="date"><span>a</span><input id="ate" type="date"></div></div>
     <div class="g"><label>Atalho</label>
       <div class="seg" id="atalhos"><button type="button" data-p="7">7 dias</button><button type="button" data-p="30">30 dias</button><button type="button" data-p="mes">Este mês</button><button type="button" data-p="ant">Mês passado</button></div></div>
+    <div class="g"><label>Medida</label>
+      <div class="seg" id="medida"><button type="button" data-m="un">Unidades</button><button type="button" data-m="cx">Caixas</button></div></div>
     <div class="g"><label>Área</label>
       <div class="seg" id="areas"><button type="button" data-a="">Todas</button><button type="button" data-a="carregamento">Carregamento</button><button type="button" data-a="picking">Picking</button><button type="button" data-a="empurrada">Empurrada</button><button type="button" data-a="estoque">Estoque</button><button type="button" data-a="mariamole">Maria Mole</button><button type="button" data-a="retorno">Retorno de Rota</button></div></div>
     <div class="g"><label for="fTurno">Turno</label><select id="fTurno"><option value="">Todos</option><option>A</option><option>B</option><option>C</option></select></div>
@@ -130,14 +132,17 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
   }
 
   /* ---------- filtros ---------- */
-  function aplica(l) {
+  let MED = "un";
+  const val = (x) => (MED === "cx" ? +x.caixas : +x.unidades) || 0, UN = () => (MED === "cx" ? "cx" : "un"), NOME = () => (MED === "cx" ? "Caixas" : "Unidades");
+  const qtd = (x) => (x.unidades ? x.unidades + " un" : "") + (x.unidades && x.caixas ? " + " : "") + (x.caixas ? x.caixas + " cx" : "");
+  function aplica(l, todos) {
     const q = norm(filtro.q).trim();
-    return l.filter((x) => (!filtro.area || x.origem === filtro.area) && (!filtro.turno || x.turno === filtro.turno) && (!filtro.fab || x.fabrica === filtro.fab) &&
+    return l.filter((x) => (todos || val(x) > 0) && (!filtro.area || x.origem === filtro.area) && (!filtro.turno || x.turno === filtro.turno) && (!filtro.fab || x.fabrica === filtro.fab) &&
       (!q || norm(x.cod + " " + x.produto + " " + x.causador + " " + x.por + " " + x.fabrica).includes(q)));
   }
-  const soma = (l) => l.reduce((s, x) => s + (+x.caixas || 0), 0);
+  const soma = (l) => l.reduce((s, x) => s + val(x), 0);
   function agrupar(l, chave) {
-    const m = new Map(); l.forEach((x) => { const k = chave(x); if (k != null) m.set(k, (m.get(k) || 0) + (+x.caixas || 0)); });
+    const m = new Map(); l.forEach((x) => { const k = chave(x); if (k != null) m.set(k, (m.get(k) || 0) + val(x)); });
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }
   function ranking(lista, total, n, opt) {
@@ -154,12 +159,12 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
     if (porMes) { const a = dt(de); const c = new Date(a.getFullYear(), a.getMonth(), 1); while (c <= dt(ate)) { chaves.push(c.getFullYear() + "-" + p2(c.getMonth() + 1)); c.setMonth(c.getMonth() + 1); } }
     else for (let i = 0; i < dias; i++) chaves.push(ymd(new Date(dt(de).getTime() + i * 864e5)));
     const m = new Map(chaves.map((k) => [k, { carregamento: 0, picking: 0, empurrada: 0, estoque: 0, mariamole: 0, retorno: 0 }]));
-    f.forEach((x) => { const k = porMes ? x.data.slice(0, 7) : x.data, o = m.get(k); if (o && o[x.origem] != null) o[x.origem] += +x.caixas || 0; });
+    f.forEach((x) => { const k = porMes ? x.data.slice(0, 7) : x.data, o = m.get(k); if (o && o[x.origem] != null) o[x.origem] += val(x); });
     const W = Math.max(280, ($("gr") ? $("gr").clientWidth : 640)), H = 230, L = 38, B = 24, T = 8, R = 6, iw = W - L - R, ih = H - T - B;
     const tot = chaves.map((k) => { const o = m.get(k); return ORDEM.reduce((s, a) => s + o[a], 0); });
     const mx = Math.max(1, ...tot), passo = mx <= 5 ? 1 : mx <= 10 ? 2 : mx <= 25 ? 5 : mx <= 50 ? 10 : mx <= 100 ? 20 : mx <= 250 ? 50 : mx <= 500 ? 100 : Math.pow(10, Math.floor(Math.log10(mx)));
     const topoY = Math.ceil(mx / passo) * passo, bw = iw / chaves.length, larg = Math.max(2, Math.min(34, bw * 0.68));
-    let s = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="Caixas quebradas por ' + (porMes ? "mês" : "dia") + '">';
+    let s = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="' + NOME() + ' quebradas por ' + (porMes ? "mês" : "dia") + '">';
     for (let v = 0; v <= topoY; v += passo) { const y = T + ih - (v / topoY) * ih; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#222f4f" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + "</text>"; }
     const cada = Math.max(1, Math.ceil(chaves.length / Math.floor(iw / 46)));
     chaves.forEach((k, i) => {
@@ -173,6 +178,7 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
 
   /* ---------- tela ---------- */
   function desenhar() {
+    document.querySelectorAll("#medida button").forEach((b) => b.classList.toggle("on", b.dataset.m === MED));
     document.querySelectorAll("#areas button").forEach((b) => b.classList.toggle("on", b.dataset.a === filtro.area));
     const F = aplica(dados), P = aplica(anterior), tot = soma(F), totP = soma(P);
     $("resumo").textContent = br($("de").value) + " a " + br($("ate").value) + " · " + num(F.length) + " lançamento" + (F.length === 1 ? "" : "s");
@@ -182,17 +188,17 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
     const lider = porArea.slice().sort((a, b) => b[1] - a[1])[0];
     const prods = agrupar(F, (x) => x.cod + "\u0001" + x.produto), caus = agrupar(F, (x) => x.causador || "Não informado");
     const dif = totP ? Math.round(((tot - totP) / totP) * 100) : null;
-    const delta = dif == null ? "Sem dados no período anterior" : '<span class="' + (dif > 0 ? "up" : dif < 0 ? "dn" : "") + '">' + (dif > 0 ? "▲ " : dif < 0 ? "▼ " : "") + Math.abs(dif) + "%</span> vs. período anterior (" + num(totP) + " cx)";
+    const delta = dif == null ? "Sem dados no período anterior" : '<span class="' + (dif > 0 ? "up" : dif < 0 ? "dn" : "") + '">' + (dif > 0 ? "▲ " : dif < 0 ? "▼ " : "") + Math.abs(dif) + "%</span> vs. período anterior (" + num(totP) + " " + UN() + ")";
     const dias = Math.max(1, Math.round((dt($("ate").value) - dt($("de").value)) / 864e5) + 1);
 
     $("dash").innerHTML =
       '<div class="grid">' +
-      '<div class="card kpi"><h2>Caixas quebradas</h2><div class="v">' + num(tot) + '</div><div class="d">' + delta + "</div></div>" +
+      '<div class="card kpi"><h2>' + NOME() + ' quebradas</h2><div class="v">' + num(tot) + '</div><div class="d">' + delta + "</div></div>" +
       '<div class="card kpi"><h2>Lançamentos</h2><div class="v">' + num(F.length) + '</div><div class="d">' + num(new Set(F.map((x) => x.cod)).size) + " produtos diferentes</div></div>" +
       '<div class="card kpi"><h2>Média por dia</h2><div class="v">' + (tot / dias).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + '</div><div class="d">em ' + dias + " dia" + (dias > 1 ? "s" : "") + "</div></div>" +
-      '<div class="card kpi"><h2>Maior origem</h2><div class="v" style="font-size:24px;padding-top:4px">' + (tot && lider[1] ? ROT[lider[0]] : "—") + '</div><div class="d">' + (tot && lider[1] ? pct(lider[1], tot) + "% das caixas (" + num(lider[1]) + ")" : "Sem quebras") + "</div></div>" +
+      '<div class="card kpi"><h2>Maior origem</h2><div class="v" style="font-size:24px;padding-top:4px">' + (tot && lider[1] ? ROT[lider[0]] : "—") + '</div><div class="d">' + (tot && lider[1] ? pct(lider[1], tot) + "% das " + NOME().toLowerCase() + " (" + num(lider[1]) + ")" : "Sem quebras") + "</div></div>" +
 
-      '<div class="card s8"><h2>Caixas por ' + (dias > 62 ? "mês" : "dia") + '</h2><div class="lg">' + ORDEM.map((a) => '<span><i style="background:' + COR[a] + '"></i>' + ROT[a] + "</span>").join("") + '</div><div id="gr">' + "</div></div>" +
+      '<div class="card s8"><h2>' + NOME() + ' por ' + (dias > 62 ? "mês" : "dia") + '</h2><div class="lg">' + ORDEM.map((a) => '<span><i style="background:' + COR[a] + '"></i>' + ROT[a] + "</span>").join("") + '</div><div id="gr">' + "</div></div>" +
       '<div class="card s4"><h2>De onde vem a quebra <small>clique para filtrar</small></h2>' + ranking(porArea.filter((x) => x[1] > 0 || tot === 0), tot, 6, { nome: (k) => ROT[k], clk: (k) => k, cor: (k) => COR[k] }) + "</div>" +
 
       '<div class="card s6"><h2>Produtos que mais quebram</h2>' + ranking(prods, tot, 10, { nome: (k) => k.replace("\u0001", " · ") }) + "</div>" +
@@ -210,20 +216,20 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
     document.querySelectorAll("#dash .card.s6, #dash .card.s12").forEach((e) => e.classList.add("hide"));
     document.querySelectorAll("#dash .card.s4").forEach((e, i) => { if (i > 0) e.classList.add("hide"); });
   }
-  const COLS = [{ k: "data", t: "Data" }, { k: "origem", t: "Área" }, { k: "produto", t: "Produto" }, { k: "caixas", t: "Caixas", n: 1 }, { k: "turno", t: "Turno" }, { k: "fabrica", t: "Fábrica" }, { k: "causador", t: "Quem causou" }, { k: "por", t: "Registrado por" }];
+  const COLS = [{ k: "data", t: "Data" }, { k: "origem", t: "Área" }, { k: "produto", t: "Produto" }, { k: "qtd", t: "Qtd", n: 1 }, { k: "turno", t: "Turno" }, { k: "fabrica", t: "Fábrica" }, { k: "causador", t: "Quem causou" }, { k: "por", t: "Registrado por" }];
   function tabela(F) {
-    const v = (x, k) => (k === "data" ? x.data + " " + x.hora : k === "caixas" ? +x.caixas : k === "origem" ? ROT[x.origem] : String(x[k] || "").toLowerCase());
+    const v = (x, k) => (k === "data" ? x.data + " " + x.hora : k === "qtd" ? val(x) : k === "origem" ? ROT[x.origem] : String(x[k] || "").toLowerCase());
     const L = F.slice().sort((a, b) => { const A = v(a, ord.col), B = v(b, ord.col); return (A < B ? -1 : A > B ? 1 : 0) * ord.dir || b.id - a.id; });
-    $("tb").innerHTML = L.slice(0, mostrar).map((x) => "<tr><td>" + br(x.data) + " " + esc(x.hora) + '</td><td><span class="tag" style="border-color:' + COR[x.origem] + '">' + esc(ROT[x.origem] || x.origem) + '</span></td><td class="pr" title="' + esc(x.cod + " · " + x.produto) + '">' + esc(x.cod) + " · " + esc(x.produto) + '</td><td class="n">' + x.caixas + "</td><td>" + esc(x.turno) + "</td><td>" + esc(x.fabrica || "—") + "</td><td>" + esc(x.causador || "—") + "</td><td>" + esc(x.por) + "</td></tr>").join("") || '<tr><td colspan="8" class="vazio">Nada com esses filtros.</td></tr>';
+    $("tb").innerHTML = L.slice(0, mostrar).map((x) => "<tr><td>" + br(x.data) + " " + esc(x.hora) + '</td><td><span class="tag" style="border-color:' + COR[x.origem] + '">' + esc(ROT[x.origem] || x.origem) + '</span></td><td class="pr" title="' + esc(x.cod + " · " + x.produto) + '">' + esc(x.cod) + " · " + esc(x.produto) + '</td><td class="n">' + qtd(x) + "</td><td>" + esc(x.turno) + "</td><td>" + esc(x.fabrica || "—") + "</td><td>" + esc(x.causador || "—") + "</td><td>" + esc(x.por) + "</td></tr>").join("") || '<tr><td colspan="8" class="vazio">Nada com esses filtros.</td></tr>';
     $("mais").innerHTML = L.length > mostrar ? '<button class="btn" type="button" id="maisB">Mostrar mais (' + (L.length - mostrar) + " restantes)</button>" : (L.length > 50 ? '<span class="sub">' + L.length + " lançamentos</span>" : "");
     if ($("maisB")) $("maisB").onclick = () => { mostrar += 100; tabela(F); };
   }
 
   /* ---------- CSV ---------- */
   function baixar() {
-    const f = aplica(dados), cel = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
-    const cab = ["Data", "Hora", "Área", "Fábrica", "Turno", "Código", "Produto", "Caixas", "Quem causou", "Registrado por", "Referência"];
-    const linhas = f.map((x) => [br(x.data), x.hora, ROT[x.origem] || x.origem, x.fabrica, x.turno, x.cod, x.produto, x.caixas, x.causador, x.por, x.ref].map(cel).join(";"));
+    const f = aplica(dados, true), cel = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+    const cab = ["Data", "Hora", "Área", "Fábrica", "Turno", "Código", "Produto", "Unidades", "Caixas", "Quem causou", "Registrado por", "Referência"];
+    const linhas = f.map((x) => [br(x.data), x.hora, ROT[x.origem] || x.origem, x.fabrica, x.turno, x.cod, x.produto, x.unidades, x.caixas, x.causador, x.por, x.ref].map(cel).join(";"));
     const blob = new Blob(["\ufeff" + [cab.map(cel).join(";")].concat(linhas).join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
     a.download = "quebra_" + $("de").value + "_a_" + $("ate").value + (filtro.area ? "_" + filtro.area : "") + ".csv";
@@ -232,6 +238,7 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
 
   /* ---------- eventos ---------- */
   $("atalhos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) atalho(b.dataset.p); });
+  $("medida").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { MED = b.dataset.m; mostrar = 50; desenhar(); } });
   $("areas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { filtro.area = b.dataset.a; mostrar = 50; desenhar(); } });
   $("fTurno").addEventListener("change", () => { filtro.turno = $("fTurno").value; mostrar = 50; desenhar(); });
   $("fFab").addEventListener("change", () => { filtro.fab = $("fFab").value; mostrar = 50; desenhar(); });
@@ -240,7 +247,7 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
   $("csv").addEventListener("click", baixar);
   $("dash").addEventListener("click", (e) => {
     const r = e.target.closest(".rk.clk .r"); if (r) { filtro.area = filtro.area === r.dataset.k ? "" : r.dataset.k; desenhar(); return; }
-    const th = e.target.closest("th[data-c]"); if (th) { ord = { col: th.dataset.c, dir: ord.col === th.dataset.c ? -ord.dir : (th.dataset.c === "caixas" || th.dataset.c === "data" ? -1 : 1) }; desenhar(); }
+    const th = e.target.closest("th[data-c]"); if (th) { ord = { col: th.dataset.c, dir: ord.col === th.dataset.c ? -ord.dir : (th.dataset.c === "qtd" || th.dataset.c === "data" ? -1 : 1) }; desenhar(); }
   });
   let tr; addEventListener("resize", () => { clearTimeout(tr); tr = setTimeout(() => { if ($("gr")) $("gr").innerHTML = grafico(aplica(dados)); }, 150); });
   atalho("mes");

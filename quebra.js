@@ -32,13 +32,14 @@
     ".qb-res button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);padding:12px 14px;font:inherit;font-size:15px}.qb-res button:last-child{border-bottom:0}.qb-res button:hover,.qb-res button:active{background:var(--bg-hover)}.qb-res small{color:var(--ouro-t);font-weight:700;margin-right:6px}" +
     ".qb-it{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:10px;margin-top:8px;background:var(--bg)}.qb-it .t{flex:1;min-width:0}.qb-it .t b{display:block;font-size:15px}.qb-it .t span{font-size:12px;color:var(--ouro-t);font-weight:700}" +
     ".qb-q{display:flex;align-items:center;gap:6px}.qb-q button{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--callout);color:var(--text);font-size:22px;font-weight:700}.qb-q input{width:62px;height:44px;text-align:center;font:inherit;font-size:20px;font-weight:700;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px}" +
+    ".qb-m{display:inline-flex;margin-top:6px;border:1px solid var(--border);border-radius:99px;overflow:hidden}.qb-m button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:700;padding:5px 12px;cursor:pointer}.qb-m button.on{background:var(--accent);color:var(--accent-t)}" +
     ".qb-x{background:none;border:0;color:var(--muted);font-size:20px;padding:8px}.qb-tot{margin-top:10px;color:var(--muted);font-size:14px}" +
     ".qb-fotos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.qb-th{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--border)}.qb-th img{width:100%;height:100%;object-fit:cover;display:block}.qb-th button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px}";
   document.head.appendChild(css);
 
   function montar(el, opt) {
     opt = opt || {};
-    const modoC = opt.causador || "opcional", idL = "qb-pessoas-" + (++nSeq);
+    const soCaixa = opt.medida === "caixa", modoC = opt.causador || "opcional", idL = "qb-pessoas-" + (++nSeq);
     let itens = [], P = [], pessoasL = [];
     el.innerHTML = '<div class="field qb-busca"><label>Produto (código ou nome)</label><input type="search" autocomplete="off" placeholder="Digite para buscar…"><div class="qb-res hidden"></div></div><div class="qb-lista"></div><div class="qb-tot"></div>' +
       '<div class="field" style="margin-top:14px"><label>Quem causou a quebra' + (modoC === "obrigatorio" ? "" : " <small>(opcional)</small>") + '</label><input type="text" class="qb-causa" list="' + idL + '" autocomplete="off" placeholder="Escolha na lista ou digite o nome"><datalist id="' + idL + '"></datalist></div>';
@@ -55,9 +56,9 @@
       res._ach = ach; res.classList.remove("hidden");
     }
     function desenhar() {
-      lis.innerHTML = itens.map((it, i) => '<div class="qb-it" data-i="' + i + '"><div class="t"><span>' + esc(it.cod) + "</span><b>" + esc(it.nome) + '</b></div><div class="qb-q"><button type="button" data-a="-">−</button><input type="number" inputmode="numeric" min="1" max="100000" value="' + it.caixas + '"><button type="button" data-a="+">+</button></div><button type="button" class="qb-x" data-a="x" aria-label="Remover">✕</button></div>').join("");
-      const n = itens.reduce((s, it) => s + (+it.caixas || 0), 0);
-      tot.textContent = itens.length ? itens.length + " produto(s) · " + n + " caixa(s)" : "";
+      lis.innerHTML = itens.map((it, i) => '<div class="qb-it" data-i="' + i + '"><div class="t"><span>' + esc(it.cod) + "</span><b>" + esc(it.nome) + "</b>" + (soCaixa ? "" : '<div class="qb-m"><button type="button" data-m="un" class="' + (it.cx ? "" : "on") + '">Unidade</button><button type="button" data-m="cx" class="' + (it.cx ? "on" : "") + '">Caixa</button></div>') + '</div><div class="qb-q"><button type="button" data-a="-">−</button><input type="number" inputmode="numeric" min="1" max="100000" value="' + it.caixas + '"><button type="button" data-a="+">+</button></div><button type="button" class="qb-x" data-a="x" aria-label="Remover">✕</button></div>').join("");
+      const nc = itens.filter((it) => it.cx).reduce((s, it) => s + (+it.caixas || 0), 0), nu = itens.filter((it) => !it.cx).reduce((s, it) => s + (+it.caixas || 0), 0);
+      tot.textContent = itens.length ? itens.length + " produto(s)" + (nu ? " · " + nu + " unidade(s)" : "") + (nc ? " · " + nc + " caixa(s)" : "") : "";
       el.dispatchEvent(new CustomEvent("quebra-mudou"));
     }
     produtos().then((l) => { P = l; if (inp.value.trim()) buscar(); }); // se digitou antes da lista chegar, busca de novo
@@ -66,11 +67,13 @@
     res.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-i]"); if (!b) return;
       const p = res._ach[+b.dataset.i], ja = itens.find((x) => x.cod === p[0]);
-      if (ja) ja.caixas = Math.min(100000, (+ja.caixas || 0) + 1); else itens.push({ cod: p[0], nome: p[1], caixas: 1 });
+      if (ja) ja.caixas = Math.min(100000, (+ja.caixas || 0) + 1); else itens.push({ cod: p[0], nome: p[1], caixas: 1, cx: soCaixa });
       inp.value = ""; res.classList.add("hidden"); desenhar();
     });
     document.addEventListener("click", (e) => { if (!el.contains(e.target)) res.classList.add("hidden"); });
     lis.addEventListener("click", (e) => {
+      const m = e.target.closest("button[data-m]");
+      if (m) { itens[+m.closest(".qb-it").dataset.i].cx = m.dataset.m === "cx"; desenhar(); return; }
       const b = e.target.closest("button[data-a]"); if (!b) return;
       const i = +b.closest(".qb-it").dataset.i, a = b.dataset.a;
       if (a === "x") itens.splice(i, 1); else itens[i].caixas = Math.max(1, Math.min(100000, (+itens[i].caixas || 1) + (a === "+" ? 1 : -1)));
@@ -82,13 +85,13 @@
     });
     desenhar();
     return {
-      itens: () => itens.map((it) => ({ cod: it.cod, nome: it.nome, caixas: +it.caixas })),
+      itens: () => itens.map((it) => ({ cod: it.cod, nome: it.nome, caixas: it.cx ? +it.caixas : 0, unidades: it.cx ? 0 : +it.caixas })),
       vazio: () => !itens.length,
       causador: () => {
         const nome = cau.value.trim().replace(/\s+/g, " "), ach = pessoasL.filter((p) => norm(p[1]) === norm(nome));
         return { nome, mat: ach.length === 1 ? ach[0][0] : "" };
       },
-      validar: () => (itens.some((it) => !(+it.caixas >= 1)) ? "Informe a quantidade de caixas de cada produto." : (modoC === "obrigatorio" && !cau.value.trim() ? "Informe quem causou a quebra." : "")),
+      validar: () => (itens.some((it) => !(+it.caixas >= 1)) ? "Informe a quantidade de cada produto." : (modoC === "obrigatorio" && !cau.value.trim() ? "Informe quem causou a quebra." : "")),
       limpar: () => { itens = []; inp.value = ""; cau.value = ""; desenhar(); }
     };
   }

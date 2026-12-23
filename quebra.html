@@ -35,7 +35,7 @@
       <button type="button" data-a="retorno">Retorno de Rota</button>
     </div>
 
-    <div class="sec">Produtos quebrados <small>caixas</small></div>
+    <div class="sec">Produtos quebrados <small>unidade ou caixa</small></div>
     <div id="qb"></div>
 
     <div id="fo" style="margin-top:6px"></div>
@@ -80,8 +80,8 @@
       btn.textContent = "⏳ Registrando…";
       await Quebra.registrarBO(area, itens, Q.causador(), $("obs").value.trim(), fotosEnviadas || []);
       fotosEnviadas = null;
-      const cx = itens.reduce((s, i) => s + i.caixas, 0);
-      $("okTxt").textContent = Quebra.ROTULO[area] + " · " + itens.length + " produto(s) · " + cx + " caixa(s)" + (arqs.length ? " · " + arqs.length + " foto(s)" : "") + ". O conferente foi avisado para lançar no WMS.";
+      const cx = itens.reduce((s, i) => s + i.caixas, 0), un = itens.reduce((s, i) => s + (i.unidades || 0), 0);
+      $("okTxt").textContent = Quebra.ROTULO[area] + " · " + itens.length + " produto(s)" + (un ? " · " + un + " unidade(s)" : "") + (cx ? " · " + cx + " caixa(s)" : "") + (arqs.length ? " · " + arqs.length + " foto(s)" : "") + ". O conferente foi avisado para lançar no WMS.";
       $("tela").classList.add("hidden"); $("ok").classList.remove("hidden"); window.scrollTo({ top: 0 });
     } catch (e) {
       erro(e.rede ? "Sem internet. Seus dados continuam na tela, tente novamente." : (e.message || "Não foi possível registrar.") + " Seus dados continuam na tela.");

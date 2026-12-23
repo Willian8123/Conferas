@@ -1,0 +1,36 @@
+/* Visual novo para todas as telas internas. Só muda cores, fontes e formas; o funcionamento não muda. */
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap");
+:root{
+  --border:rgba(255,255,255,.11); --callout:#101a3a; --bg-hover:rgba(255,255,255,.07);
+  --accent:#c8f43a; --accent-t:#070d24; --ouro:#c8f43a; --ouro-t:#dcf97c;
+  --lb:#c8f43a; --lb2:#a3cc1f; --lb-soft:#101a3a; --lb-soft-t:#dcf97c; --lb-bar:rgba(255,255,255,.12);
+  --card:#101a3a; --card2:#0e1736;
+}
+body{font-family:Sora,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body:not(.nvbody)::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(700px 320px at 92% -6%,rgba(200,244,58,.13),transparent 70%),radial-gradient(520px 420px at -12% 45%,rgba(61,123,255,.13),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:860px;animation:tgIn .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes tgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-weight:800;letter-spacing:-.035em}
+.sec{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.sec small{text-transform:none;letter-spacing:0}
+.back{border:1px solid var(--border);background:var(--card);padding:8px 14px;border-radius:99px;margin-left:0;font-weight:600;color:var(--text)}
+.ico{width:64px;height:64px;border-radius:20px;background:var(--card);border:1px solid var(--border);display:grid;place-items:center;font-size:32px;margin-top:16px}
+.item{border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 18px 40px -26px #000;transition:transform .18s,border-color .2s,background .2s}
+.item:hover,.item:active{background:linear-gradient(145deg,rgba(200,244,58,.09),rgba(255,255,255,.02));border-color:rgba(200,244,58,.45)}
+.item:hover{transform:translateY(-2px)}.item:active{transform:scale(.98)}
+.item .e{width:48px;height:48px;border-radius:15px;background:var(--card2);display:grid;place-items:center;font-size:24px;flex:none}
+.item b{font-size:16px;letter-spacing:-.01em}
+.item .go{color:var(--accent)}
+.field{border-radius:14px;background:var(--card2);border-color:var(--border)}
+.field:focus-within{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,244,58,.2)}
+.btn{border-radius:14px;background:var(--card);border-color:var(--border);font-weight:600;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.96)}
+.btn.primary{box-shadow:0 10px 24px -12px var(--accent)}
+.callout{border-radius:16px}
+.list{border-radius:20px;background:var(--card)}
+.ev .it{border-radius:14px}
+.bar{border-radius:99px}
+::selection{background:rgba(200,244,58,.3)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+.item div>span:not(.dotnovo){display:none}

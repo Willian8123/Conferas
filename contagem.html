@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="paginas.css">
 <link rel="stylesheet" href="contagem.css">
 <script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir="conferente"></script>
+<link rel="stylesheet" href="tema-global.css">
 </head>
 <body>
 <div class="wrap">
@@ -503,7 +504,6 @@ async function carregarDoControle(id) {
 let bq = "", bmodo = "todos", bshow = 60;
 function vBuscar() {
   view.innerHTML = `<div class="ico">🔎</div><h1>Escolher produtos</h1>
-    <p class="sub">Pesquise e marque os produtos. Pode pesquisar quantos quiser: as marcações ficam guardadas.</p>
     <div class="pbox"><input id="bq" class="search" type="search" inputmode="search" autocomplete="off" placeholder="Ex.: 2538  ·  pilsen 600  ·  guarana 2l" style="width:100%" value="${esc(bq)}"></div>
     <div class="chips"><button class="chip" data-m="todos" type="button">Pesquisar</button><button class="chip" data-m="marcados" type="button"></button><button class="chip" data-m="colar" type="button">📋 Colar lista</button></div>
     <div class="row"><button class="btn mini hidden" id="bdiv" data-a="dividir" type="button">↗️ Dividir com outro conferente</button></div>
@@ -774,7 +774,6 @@ function vContar() {
   registrarNoServidor();
   if (n === 1) abertos.add(atual.itens[0].cod); // só um produto: já vem aberto
   let h = `<div class="ico">🧮</div><h1>Quantidades</h1>
-    <p class="sub">Toque no produto para abrir e digitar <b>pallets</b>, <b>lastros</b>, <b>caixas</b> soltas e <b>unidades</b>. Para somar vários valores, use o <b>+</b>: <b>15+20+12</b>.</p>
     <div class="row"><a class="btn" href="#/buscar">➕ Adicionar produto</a>${n ? '<button class="btn" data-a="dividir" type="button">↗️ Dividir</button><button class="btn" data-a="salvar" type="button">💾 Salvar</button>' : ""}</div>`;
   if (n >= 4) h += `<div class="fbar"><input id="fq" class="search" type="search" inputmode="search" autocomplete="off" placeholder="Pesquisar nos ${n} produtos…" value="${esc(fq)}"><div class="fmeta" id="fmeta"></div></div>`;
   h += n ? atual.itens.map(cartaoHtml).join("") : '<div class="empty">Nenhum produto marcado. Toque em “Adicionar produto”.</div>';

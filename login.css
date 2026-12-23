@@ -10,7 +10,7 @@ body.login .lwrap{max-width:440px;margin:0 auto;padding:max(28px,env(safe-area-i
 @keyframes lflutua{50%{transform:translateY(-5px)}}
 .lcard{position:relative;width:100%;background:#101a3d;border:1px solid #26386b;border-radius:24px;padding:72px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .lcard h1{margin:0;text-align:center;font-size:30px;letter-spacing:.2px;color:#fff}
-.lcard .lsub{margin:4px 0 18px;text-align:center;font-size:12px;font-weight:700;letter-spacing:2.2px;color:#ffaf10;text-transform:uppercase}
+.lcard .lsub{margin:4px 0 18px;text-align:center;font-size:12px;font-weight:700;letter-spacing:2.2px;color:#c8f43a;text-transform:uppercase}
 .lcard label{display:block;margin:12px 0 6px;font-size:14px;font-weight:700;color:#f4f6fc}
 .lcampo{position:relative;display:flex;align-items:center}
 .lcampo .li-ico{position:absolute;left:14px;font-size:18px;pointer-events:none;opacity:.8}
@@ -18,12 +18,12 @@ body.login .lwrap{max-width:440px;margin:0 auto;padding:max(28px,env(safe-area-i
 .lcampo.ic input,.lcampo.ic select{padding-left:44px}
 .lcampo select{font-weight:700;padding-right:42px;cursor:pointer}
 .lcampo .chev{position:absolute;right:16px;pointer-events:none;color:#aab6d6;font-size:14px}
-.lcampo input:focus,.lcampo select:focus{outline:none;border-color:#ffaf10;box-shadow:0 0 0 3px rgba(255,175,16,.25);background:#0f1a40}
+.lcampo input:focus,.lcampo select:focus{outline:none;border-color:#c8f43a;box-shadow:0 0 0 3px rgba(200,244,58,.22);background:#0f1a40}
 .lcampo .olho{position:absolute;right:6px;border:0;background:transparent;font-size:18px;padding:10px;cursor:pointer;opacity:.7}
 .lerro{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#4a1d24;color:#ffb3b8;font-size:14px}
 .lerro.hidden{display:none}
 .lbtn{width:100%;margin-top:18px;border:0;border-radius:14px;padding:16px;font:inherit;font-size:17px;font-weight:800;letter-spacing:1.5px;color:#070d24;cursor:pointer;
-  background:linear-gradient(135deg,#ffc247,#ffaf10 55%,#e69500);box-shadow:0 8px 20px rgba(255,175,16,.35)}
+  background:linear-gradient(135deg,#dcf97c,#c8f43a 55%,#a3cc1f);box-shadow:0 8px 20px rgba(200,244,58,.3)}
 .lbtn:active{transform:translateY(1px)}
 .lbtn:disabled{opacity:.65}
 .lrodape{margin:14px 0 0;text-align:center;font-size:13px;color:#aab6d6}

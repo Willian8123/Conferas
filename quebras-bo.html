@@ -37,13 +37,13 @@ table{width:100%;border-collapse:collapse;margin:6px 0 4px}td,th{padding:9px 6px
 .info{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:10px 0}.info span{color:var(--muted)}
 .acoes{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 </style>
+<link rel="stylesheet" href="tema-global.css">
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="conferente.html">← Conferente</a>
   <div class="ico">💥</div>
   <h1>Quebras (B.O)</h1>
-  <p class="sub">B.O feitos pela equipe. Abra, lance no WMS e dê baixa aqui.</p>
   <div class="seg" id="seg"><button type="button" data-s="pendente" class="on">Pendentes <b id="nPend" class="hidden"></b></button><button type="button" data-s="lancado">Lançados</button><button type="button" data-s="todos">Todos</button></div>
   <div class="callout red hidden" id="erro"><p id="erroTxt"></p></div>
   <div class="cards" id="cards"></div>

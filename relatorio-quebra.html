@@ -9,11 +9,11 @@
 <title>Relatório de quebra</title>
 <script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir="controle"></script>
 <style>
-:root{--bg:#070d24;--pn:#0f1830;--pn2:#131e3a;--ln:#222f4f;--tx:#e6ebf7;--mut:#8c99b8;--acc:#f5b400;
+:root{--bg:#070d24;--pn:#0f1830;--pn2:#131e3a;--ln:#222f4f;--tx:#e6ebf7;--mut:#8c99b8;--acc:#c8f43a;
  --c1:#5b8def;--c2:#e5a62e;--c3:#3fb0a0;--bad:#e5645a;--ok:#4cba7e}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
 .wrap{max-width:1320px;margin:0 auto;padding:16px 20px 60px}
 .hide{display:none!important}
 a{color:inherit}
@@ -22,7 +22,7 @@ a{color:inherit}
 h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
 .sub{margin:3px 0 0;color:var(--mut);font-size:13px}
 .btn{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:6px;border:1px solid var(--ln);background:var(--pn2);color:var(--tx);cursor:pointer}
-.btn:hover{border-color:#3a4a74}.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a1300}
+.btn:hover{border-color:#3a4a74}.btn.pri{background:var(--acc);border-color:var(--acc);color:#070d24;font-weight:800}
 .bar{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;margin-bottom:14px}
 .g{display:flex;flex-direction:column;gap:5px;min-width:0}
 .g>label,.lb{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
@@ -61,6 +61,7 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
 @media(max-width:1000px){.s8,.s4,.s6{grid-column:span 12}.kpi{grid-column:span 6}}
 @media(max-width:560px){.wrap{padding:14px 14px 50px}.kpi .v{font-size:26px}.bar{padding:12px}.seg{width:100%}.seg button{flex:1;padding:8px 4px}.g{flex:1 1 100%}.dts input{flex:1;min-width:0}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
@@ -205,6 +206,9 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
       "</div>";
     $("gr").innerHTML = grafico(F);
     tabela(F);
+    // Visual enxuto: ficam os totais, o gráfico por dia e "de onde vem"; o restante continua disponível no CSV.
+    document.querySelectorAll("#dash .card.s6, #dash .card.s12").forEach((e) => e.classList.add("hide"));
+    document.querySelectorAll("#dash .card.s4").forEach((e, i) => { if (i > 0) e.classList.add("hide"); });
   }
   const COLS = [{ k: "data", t: "Data" }, { k: "origem", t: "Área" }, { k: "produto", t: "Produto" }, { k: "caixas", t: "Caixas", n: 1 }, { k: "turno", t: "Turno" }, { k: "fabrica", t: "Fábrica" }, { k: "causador", t: "Quem causou" }, { k: "por", t: "Registrado por" }];
   function tabela(F) {

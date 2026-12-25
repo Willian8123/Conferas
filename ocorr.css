@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,-
 .ico{font-size:56px;line-height:1;margin-top:14px}
 h1{font-size:32px;line-height:1.2;margin:10px 0 4px}
 .sub{color:var(--muted);margin:0 0 18px}
-.sec{margin:30px 0 8px;font-size:18px;font-weight:600;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec{margin:30px 0 8px;font-size:18px;font-weight:500;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .sec small{font-size:13px;font-weight:400;color:var(--muted)}
 .menu{display:grid;gap:10px;margin:16px 0}
 .item{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);transition:background .1s}
@@ -24,7 +24,7 @@ h1{font-size:32px;line-height:1.2;margin:10px 0 4px}
 .item span{font-size:14px;color:var(--muted)}
 .item .go{margin-left:auto;color:var(--muted);font-size:20px}
 .field{display:flex;flex-direction:column;gap:4px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
-.field label{font-size:13px;color:var(--muted);font-weight:600}
+.field label{font-size:13px;color:var(--muted);font-weight:500}
 .field input,.field select,.field textarea{font:inherit;font-size:16px;border:0;outline:0;background:transparent;color:var(--text);width:100%;padding:2px 0;min-width:0}
 .field textarea{resize:vertical;min-height:140px;line-height:1.5}
 .field:focus-within{outline:2px solid var(--accent);outline-offset:-1px}
@@ -34,7 +34,7 @@ h1{font-size:32px;line-height:1.2;margin:10px 0 4px}
 @media (max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:26px}}
 .btn{border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 14px;border-radius:8px;font:inherit;font-size:15px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
 .btn:hover{background:var(--bg-hover)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-t);font-weight:700}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-t);font-weight:500}
 .btn.primary:hover{filter:brightness(.95)}
 .btn.danger{color:#e03e3e}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
@@ -46,7 +46,7 @@ h1{font-size:32px;line-height:1.2;margin:10px 0 4px}
 .callout.red{background:var(--red);color:var(--red-t)}
 .callout.green{background:var(--green);color:var(--green-t)}
 .callout p{margin:0}
-.callout a{color:inherit;font-weight:600}
+.callout a{color:inherit;font-weight:500}
 .list{border:1px solid var(--border);border-radius:10px;overflow:hidden}
 .li{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border)}
 .li:last-child{border-bottom:0}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{if(!localStorage.getItem("rv_sessao_v1"))location.replace("entrar.html")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070d24">
+<meta name="theme-color" content="#141415">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Embu Excelente">
@@ -16,8 +16,6 @@
 <link rel="stylesheet" href="paginas.css">
 <link rel="stylesheet" href="rv.css">
 <link rel="stylesheet" href="feed.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tema.css">
 <link rel="stylesheet" href="tema-global.css">
 </head>
@@ -27,11 +25,12 @@
     <img class="nv-logo" src="titulo-embu.webp" alt="Embu Excelente" width="126" height="54">
     <div class="nv-q" id="quem"></div>
   </header>
-  <h1 class="nv-hello">Fala, <span id="nome">…</span>.<br><em>O CDD hoje.</em></h1>
+  <h1 class="nv-hello">CDD Embu</h1>
+  <p class="nv-data"><span id="nvDia"></span><span id="nome" class="hidden"></span></p>
 
   <div class="nv-busca">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="bq" type="search" autocomplete="off" placeholder="Buscar rotina ou aba…" aria-label="Buscar rotina ou aba">
+    <input id="bq" type="search" autocomplete="off" placeholder="Buscar" aria-label="Buscar rotina ou aba">
     <div class="nv-res hidden" id="br"></div>
   </div>
 
@@ -40,18 +39,18 @@
   <a class="nv-card hidden" id="nvQuebra" href="relatorio-quebra.html"></a>
 
   <div class="nv-sqs" id="portas">
-    <a class="nv-sq" style="--t:#a50f2a" href="conferente.html" data-perm="conferente"><span class="bds"><span class="dotnovo hidden" data-rec-badge></span><span class="dotnovo hidden" data-qb-badge></span></span><img src="garrafa-bud.webp" alt="" width="60" height="230"><b>Conferente</b></a>
-    <a class="nv-sq" style="--t:#f5c518" href="ocorrencias.html" data-perm="ocorrencias"><img src="garrafa-cero.webp" alt="" width="58" height="232"><b>Alerta Fábrica</b></a>
+    <a class="nv-sq" href="conferente.html" data-perm="conferente" data-ic="conf"><span class="bds"><span class="dotnovo hidden" data-rec-badge></span><span class="dotnovo hidden" data-qb-badge></span></span><img src="garrafa-bud.webp" alt="" width="60" height="230"><b>Conferente</b></a>
+    <a class="nv-sq" href="ocorrencias.html" data-perm="ocorrencias" data-ic="alerta"><img src="garrafa-cero.webp" alt="" width="58" height="232"><b>Alerta Fábrica</b></a>
     <a class="nv-sq" href="quebra.html" data-ic="plus"><b>Quebra</b></a>
-    <a class="nv-sq" style="--t:#e4401b" href="feed.html" id="portaFeed"><span class="bds"><span class="dotnovo hidden" id="feedNovo"></span></span><img src="garrafa-brahma.webp" alt="" width="60" height="232"><b>Feed</b></a>
-    <a class="nv-sq" style="--t:#1f8a3b" href="recontrole.html" data-perm="controle"><img src="garrafa-spaten.webp" alt="" width="60" height="232"><b>Controle</b></a>
+    <a class="nv-sq" href="feed.html" id="portaFeed" data-ic="feed"><span class="bds"><span class="dotnovo hidden" id="feedNovo"></span></span><img src="garrafa-brahma.webp" alt="" width="60" height="232"><b>Feed</b></a>
+    <a class="nv-sq" href="recontrole.html" data-perm="controle" data-ic="ctrl"><img src="garrafa-spaten.webp" alt="" width="60" height="232"><b>Controle</b></a>
     <a class="nv-sq" href="relatorio-quebra.html" data-perm="controle" data-ic="chart"><b>Relatório de quebra</b></a>
     <a class="nv-sq" href="identificacao.html" data-perm="identificacao" data-ic="tag"><b>Identificação</b></a>
     <a class="nv-sq" href="produtos.html" data-perm="conferente" data-ic="book"><b>Produtos</b></a>
     <a class="nv-sq" href="rv.html" data-perm="lobinho" data-ic="chart2"><b>Lobinho</b></a>
     <a class="nv-sq" href="rv-admin.html" data-perm="admin" data-ic="shield"><b>Painel do administrador</b></a>
   </div>
-  <div class="callout yellow hidden" id="semNada" style="margin-top:14px"><span class="ci">ℹ️</span><p>O seu login ainda não tem acesso a nenhuma área. Peça ao administrador para liberar.</p></div>
+  <div class="callout yellow hidden" id="semNada" style="margin-top:14px"><span class="ci">ℹ️</span><p>Seu login ainda não tem acesso a nenhuma área. Peça ao administrador para liberar</p></div>
 </div>
 <script src="rv-config.js"></script>
 <script src="rv.js"></script>
@@ -61,5 +60,6 @@
 <script src="aviso.js"></script>
 <script src="rotinas-dados.js"></script>
 <script src="inicio.js"></script>
+<script src="ic.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
     bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>',
     key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
     out: '<path d="M10 4H5v16h5"/><path d="M15 8l4 4-4 4M19 12H9"/>',
-    plus: '<path d="M12 5v14M5 12h14"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', conf: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', alerta: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>', feed: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>', ctrl: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     chart2: '<path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/>',
     tag: '<path d="M3 7h18v10H3z"/><path d="M7 7v10M11 7v10M15 7v10"/>', book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
     shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', list: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
@@ -87,7 +87,7 @@
   document.addEventListener("click", (e) => { if (!e.target.closest(".nv-busca")) br.classList.add("hidden"); });
 
   /* ---------- resumo da quebra (só administrador e Controle) ---------- */
-  const AREAS = { carregamento: ["Carregamento", "#5b8def"], picking: ["Picking", "#9b7cf0"], empurrada: ["Empurrada", "#e5a62e"], estoque: ["Estoque", "#3fb0a0"], mariamole: ["Maria Mole", "#e86aa5"], retorno: ["Retorno de Rota", "#e5645a"] };
+  const AREAS = { carregamento: ["Carregamento", ""], picking: ["Picking", ""], empurrada: ["Empurrada", ""], estoque: ["Estoque", ""], mariamole: ["Maria Mole", ""], retorno: ["Retorno de Rota", ""] };
   const p2 = (n) => String(n).padStart(2, "0"), ymd = (d) => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
   async function cartaoQuebra(p) {
     const box = $("nvQuebra");
@@ -100,21 +100,24 @@
       const atual = rows.filter((x) => x.data >= corte), ant = rows.filter((x) => x.data < corte);
       const soma = (l) => l.reduce((s, x) => s + (+x.unidades || 0), 0), cxF = atual.reduce((s, x) => s + (+x.caixas || 0), 0);
       const tot = soma(atual), totA = soma(ant);
+      // a área que mais quebra leva o destaque; as outras ficam em degraus de cinza
+      const COR = {}, GRIS = ["#8a8a90", "#6a6a70", "#505055", "#3d3d41", "#303033", "#2a2a2d"];
+      Object.keys(AREAS).map((k) => [k, soma(atual.filter((x) => x.origem === k))]).sort((a, b) => b[1] - a[1]).forEach((x, i) => { COR[x[0]] = i === 0 ? "#c8f43a" : GRIS[i - 1]; });
       const dias = Array.from({ length: 14 }, (_, i) => ymd(new Date(hoje.getTime() - (13 - i) * 864e5)));
       const por = dias.map((d) => atual.filter((x) => x.data === d));
       const mx = Math.max(1, ...por.map(soma));
       const barras = por.map((l, i) => {
         const t = soma(l);
-        return '<div class="b" style="--h:' + Math.max(t ? 6 : 3, (t / mx) * 100) + "%;--k:" + i + '">' + Object.keys(AREAS).map((k) => '<i style="height:' + (t ? (soma(l.filter((x) => x.origem === k)) / t) * 100 : 0) + "%;background:" + AREAS[k][1] + '"></i>').join("") + "</div>";
+        return '<div class="b" style="--h:' + Math.max(t ? 6 : 3, (t / mx) * 100) + "%;--k:" + i + '">' + Object.keys(AREAS).map((k) => '<i style="height:' + (t ? (soma(l.filter((x) => x.origem === k)) / t) * 100 : 0) + "%;background:" + COR[k] + '"></i>').join("") + "</div>";
       }).join("");
       const top = Object.keys(AREAS).map((k) => [k, soma(atual.filter((x) => x.origem === k))]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
       const dif = totA ? Math.round(((tot - totA) / totA) * 100) : null;
-      box.innerHTML = "<h3><span>Quebra · 14 dias</span><span>relatório ›</span></h3>" +
+      box.innerHTML = "<h3><span>Quebra · 14 dias</span><span>Relatório</span></h3>" +
         '<div class="nv-num">' + tot.toLocaleString("pt-BR") + "<small>unidades</small></div>" +
         (cxF ? '<div class="nv-d">+ ' + cxF.toLocaleString("pt-BR") + " caixas da fábrica</div>" : "") +
         (dif == null ? "" : '<div class="nv-d ' + (dif > 0 ? "up" : "dn") + '">' + (dif > 0 ? "▲ " : dif < 0 ? "▼ " : "") + Math.abs(dif) + "% vs. 14 dias anteriores</div>") +
         '<div class="nv-bars">' + barras + "</div>" +
-        (top.length ? '<div class="nv-leg">' + top.map((x) => '<span><i style="background:' + AREAS[x[0]][1] + '"></i>' + AREAS[x[0]][0] + " " + Math.round((x[1] / tot) * 100) + "%</span>").join("") + "</div>" : "");
+        (top.length ? '<div class="nv-leg">' + top.map((x) => '<span><i style="background:' + COR[x[0]] + '"></i>' + AREAS[x[0]][0] + " " + Math.round((x[1] / tot) * 100) + "%</span>").join("") + "</div>" : "");
       box.classList.remove("hidden");
     } catch (e) { box.classList.add("hidden"); }
   }
@@ -125,8 +128,9 @@
     if (p) {
       const img = Foto.minha();
       $("nome").textContent = p.nome.trim().split(/\s+/)[0];
+      (function () { const d = new Date(), D = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], M = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]; $("nvDia").textContent = (D[d.getDay()][0].toUpperCase() + D[d.getDay()].slice(1) + ", " + d.getDate() + " de " + M[d.getMonth()]); })();
       $("quem").innerHTML =
-        '<button class="avbtn" id="bFoto" type="button" aria-label="Minha foto">' + Foto.avatar(p.nome, img) + (img ? "" : '<span class="cam" aria-hidden="true">📷</span>') + "</button>" +
+        '<button class="avbtn" id="bFoto" type="button" aria-label="Minha foto">' + Foto.avatar(p.nome, img) + (img ? "" : '<span class="cam" aria-hidden="true"></span>') + "</button>" +
         '<a class="nv-ib sino" href="notificacoes.html" aria-label="Notificações">' + svg("bell") + '<span class="dotnovo hidden" data-sino-badge></span></a>' +
         '<button class="nv-ib" id="bSenha" type="button" aria-label="Trocar senha">' + svg("key") + "</button>" +
         '<button class="nv-ib" id="bSair" type="button" aria-label="Sair">' + svg("out") + "</button>";

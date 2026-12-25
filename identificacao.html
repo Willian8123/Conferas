@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070d24">
+<meta name="theme-color" content="#141415">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <title>Identificação de pallets</title>
@@ -11,9 +11,9 @@
 <script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir="identificacao"></script>
 <style>
   .seg{display:flex;gap:8px}
-  .seg button{flex:1;padding:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+  .seg button{flex:1;padding:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
   .seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
-  .seg button.on.nok{background:var(--red);border-color:#a8404d;color:var(--red-t)}
+  .seg button.on.nok{background:var(--red);border-color:rgba(229,72,77,.5);color:var(--red-t)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .sug{border:1px solid var(--border);border-radius:8px;margin-top:6px;overflow:hidden}
   .sug button{display:flex;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;cursor:pointer}
@@ -29,20 +29,22 @@
   .linha .t span{font-size:13px;color:var(--muted)}
   .step{display:flex;align-items:center;gap:6px}
   .step button{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:18px;cursor:pointer}
-  .step span{min-width:28px;text-align:center;font-weight:700;font-size:17px}
-  .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;margin-left:6px}
-  .tag.A{background:#123a2c;color:#a8e3c1}.tag.B{background:#3b2f0a;color:#ffd96a}.tag.C{background:#26386b;color:#bcd2ff}
+  .step span{min-width:28px;text-align:center;font-weight:500;font-size:17px}
+  .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:500;margin-left:6px}
+  .tag.A,.tag.B,.tag.C{background:var(--card2);color:var(--text)}
   .totbar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--border);padding:10px 0;margin-top:14px;display:flex;gap:10px;align-items:center}
-  .totbar .n{flex:1;font-size:15px}
-  .totbar .n b{font-size:20px}
+  .totbar{flex-wrap:wrap}
+  .totbar .n{flex:1 0 100%;font-size:14px;color:var(--muted)}
+  .totbar .n b{font-size:16px;color:var(--text);font-family:"JetBrains Mono",ui-monospace,monospace}
+  .totbar .btn{flex:1}
   .hint{font-size:12px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .chip{padding:8px 12px;border-radius:99px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
   .qbox{display:flex;gap:8px;align-items:center}.qbox button{width:56px;height:52px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:26px;cursor:pointer}
-  .qbox input{flex:1;text-align:center;font-size:26px;font-weight:800;height:52px}
+  .qbox input{flex:1;text-align:center;font-size:26px;font-weight:500;height:52px}
   .btn.big{padding:16px;font-size:17px}
   .turnoBox,.histBox{margin-top:10px;font-size:13px;color:var(--muted)}.turnoBox summary,.histBox summary{cursor:pointer;padding:8px 0}
-  .histBox summary{font-size:15px;font-weight:700;color:var(--text);margin-top:14px}
+  .histBox summary{font-size:15px;font-weight:500;color:var(--text);margin-top:14px}
 #folha{display:none}
 @page{size:A4;margin:0}
 @media print{body>*:not(#folha){display:none!important}#folha{display:block}#folha img{display:block;width:210mm;height:297mm;page-break-after:always}#folha img:last-child{page-break-after:auto}}
@@ -80,7 +82,7 @@
   <div id="recentes" class="chips hidden"></div>
   <div id="sug" class="sug hidden"></div>
   <div id="pick" class="pick hidden"></div>
-  <div class="field" id="fVenc" style="margin-top:10px"><label for="venc">Vencimento</label><input id="venc" type="text" inputmode="numeric" autocomplete="off" placeholder="150627 ou 15/06/27" style="font-size:22px;font-weight:700"><span class="hint" id="vencOk">dd/mm/aa</span>
+  <div class="field" id="fVenc" style="margin-top:10px"><label for="venc">Vencimento</label><input id="venc" type="text" inputmode="numeric" autocomplete="off" placeholder="150627 ou 15/06/27" style="font-size:22px;font-weight:500"><span class="hint" id="vencOk">dd/mm/aa</span>
     <div id="vencRep" class="chips hidden"></div></div>
   <div class="field" style="margin-top:10px"><label for="qtd">Quantidade de pallets</label>
     <div class="qbox"><button type="button" id="qMenos">−</button><input id="qtd" type="number" inputmode="numeric" min="1" max="500" value="1"><button type="button" id="qMais">＋</button></div>
@@ -253,10 +255,10 @@
     const dt = parseVenc($("venc").value);
     const s = $("vencOk");
     if (!$("venc").value.trim()) { s.textContent = "dd/mm/aa"; s.style.color = ""; return; }
-    if (!dt) { s.textContent = "data inválida"; s.style.color = "#ffb3b8"; return; }
+    if (!dt) { s.textContent = "data inválida"; s.style.color = "#f08a8e"; return; }
     const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     s.textContent = fmt(dt) + (dt < hoje ? " · já vencido!" : "");
-    s.style.color = dt < hoje ? "#ffd96a" : "#a8e3c1";
+    s.style.color = dt < hoje ? "#e0c458" : "#4cc38a";
   });
 
   function erro(msg) { $("erroTxt").textContent = msg; $("erro").classList.toggle("hidden", !msg); }
@@ -299,7 +301,7 @@
     $("lista").innerHTML = ord.map(([x, i]) => {
       const c = curvaDe(x.cod), dt = deIso(x.venc), venc = dt < hoje;
       return `<div class="linha"><div class="t"><b>${esc(x.nome)} <span class="tag ${c}">${c}</span></b>
-        <span>${esc(x.cod)} · vence <b style="color:${venc ? "#ffd96a" : "inherit"}">${fmt(dt)}</b>${venc ? " (vencido)" : ""}</span></div>
+        <span>${esc(x.cod)} · vence <b style="color:${venc ? "#e0c458" : "inherit"}">${fmt(dt)}</b>${venc ? " (vencido)" : ""}</span></div>
         <div class="step"><button type="button" data-a="menos" data-i="${i}">−</button><span>${x.qtd}</span><button type="button" data-a="mais" data-i="${i}">+</button></div>
         <button class="btn" type="button" data-a="usar" data-i="${i}" title="Usar este produto de novo com outra data">Outra data</button>
         <button class="btn danger" type="button" data-a="del" data-i="${i}">✕</button></div>`;
@@ -511,5 +513,6 @@
   carregarFabricas(); carregarCurva().then(desenhar); historico(); desenhar();
 })();
 </script>
+<script src="ic.js"></script>
 </body>
 </html>

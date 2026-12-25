@@ -3,47 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070d24">
+<meta name="theme-color" content="#141415">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <title>Relatório de quebra</title>
 <script src="rv-config.js"></script><script src="rv.js"></script><script src="acesso.js" data-exigir="controle"></script>
 <style>
-:root{--bg:#070d24;--pn:#0f1830;--pn2:#131e3a;--ln:#222f4f;--tx:#e6ebf7;--mut:#8c99b8;--acc:#c8f43a;
- --c1:#5b8def;--c2:#e5a62e;--c3:#3fb0a0;--bad:#e5645a;--ok:#4cba7e}
+:root{--bg:#141415;--pn:#19191b;--pn2:#232325;--ln:rgba(237,237,237,.08);--tx:#ededed;--mut:#a1a1a6;--acc:#c8f43a;
+ --c1:#8a8a90;--c2:#6a6a70;--c3:#505055;--bad:#e5484d;--ok:#4cc38a}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
 .wrap{max-width:1320px;margin:0 auto;padding:16px 20px 60px}
 .hide{display:none!important}
 a{color:inherit}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .back{font-size:13px;color:var(--mut);text-decoration:none;display:inline-block;margin-bottom:8px}.back:hover{color:var(--tx)}
-h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
+h1{margin:0;font-size:22px;font-weight:500;}
 .sub{margin:3px 0 0;color:var(--mut);font-size:13px}
-.btn{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:6px;border:1px solid var(--ln);background:var(--pn2);color:var(--tx);cursor:pointer}
-.btn:hover{border-color:#3a4a74}.btn.pri{background:var(--acc);border-color:var(--acc);color:#070d24;font-weight:800}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:9px 14px;border-radius:6px;border:1px solid var(--ln);background:var(--pn2);color:var(--tx);cursor:pointer}
+.btn:hover{border-color:rgba(237,237,237,.2)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#12150a;font-weight:500}
 .bar{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;margin-bottom:14px}
 .g{display:flex;flex-direction:column;gap:5px;min-width:0}
-.g>label,.lb{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.g>label,.lb{font-size:12px;font-weight:500;color:var(--mut)}
 input,select{font:inherit;font-size:13px;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;min-height:36px}
-input:focus,select:focus{outline:2px solid #3a5bbf;outline-offset:0;border-color:#3a5bbf}
+input:focus,select:focus{outline:2px solid #c8f43a;outline-offset:2px}
 input[type=date]{color-scheme:dark}
 .dts{display:flex;align-items:center;gap:6px}.dts span{color:var(--mut)}
 .seg{display:inline-flex;border:1px solid var(--ln);border-radius:6px;overflow:hidden}
 .seg button{font:inherit;font-size:13px;padding:8px 12px;border:0;border-right:1px solid var(--ln);background:var(--bg);color:var(--mut);cursor:pointer;min-height:36px}
-.seg button:last-child{border-right:0}.seg button.on{background:#1b2a52;color:var(--tx);font-weight:600}.seg button:hover{color:var(--tx)}
+.seg button:last-child{border-right:0}.seg button.on{background:var(--pn2);color:var(--tx);font-weight:500}.seg button:hover{color:var(--tx)}
 .grow{flex:1;min-width:180px}.grow input{width:100%}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
 .card{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:14px 16px;min-width:0}
-.card h2{margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.card h2{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}
 .card h2 small{text-transform:none;letter-spacing:0;font-weight:400;margin-left:6px}
-.kpi{grid-column:span 3}.kpi .v{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.1}.kpi .d{margin-top:6px;font-size:12px;color:var(--mut)}
+.kpi{grid-column:span 3}.kpi .v{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:32px;font-weight:500;line-height:1.1}.kpi .d{margin-top:6px;font-size:12px;color:var(--mut)}
 .up{color:var(--bad)}.dn{color:var(--ok)}
 .s8{grid-column:span 8}.s4{grid-column:span 4}.s6{grid-column:span 6}.s12{grid-column:span 12}
 .lg{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .rk .r{padding:7px 0;border-top:1px solid var(--ln)}.rk .r:first-child{border-top:0;padding-top:0}
-.rk .h{display:flex;justify-content:space-between;gap:12px;font-size:13px}.rk .h span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk .h b{font-weight:600}.rk .h em{font-style:normal;color:var(--mut);font-size:12px;margin-left:6px}
+.rk .h{display:flex;justify-content:space-between;gap:12px;font-size:13px}.rk .h span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk .h b{font-weight:500}.rk .h em{font-style:normal;color:var(--mut);font-size:12px;margin-left:6px}
 .rk .t{height:5px;border-radius:3px;background:var(--bg);margin-top:5px;overflow:hidden}.rk .t i{display:block;height:100%;border-radius:3px;background:var(--c1)}
 .rk.clk .r{cursor:pointer}.rk.clk .r:hover .h span{color:#fff}
 .rk .mut .h span{color:var(--mut)}
@@ -51,17 +51,17 @@ input[type=date]{color-scheme:dark}
 .tw{overflow:auto;border:1px solid var(--ln);border-radius:6px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:9px 12px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}
-th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--pn2);position:sticky;top:0;cursor:pointer;user-select:none}
-th.n,td.n{text-align:right}tbody tr:hover{background:#101b38}tbody tr:last-child td{border-bottom:0}
+th{font-size:12px;font-weight:500;color:var(--mut);background:var(--pn2);position:sticky;top:0;cursor:pointer;user-select:none}
+th.n,td.n{text-align:right}tbody tr:hover{background:rgba(237,237,237,.04)}tbody tr:last-child td{border-bottom:0}
 td .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--ln)}
 td.pr{max-width:340px;overflow:hidden;text-overflow:ellipsis}
 .mais{text-align:center;margin-top:12px}
-.err{background:#3a1717;border:1px solid #6b2a2a;color:#ffc9c4;border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.err{background:#2a1719;border:1px solid rgba(229,72,77,.4);color:#f08a8e;border-radius:8px;padding:12px 14px;margin-bottom:14px}
 svg text{fill:var(--mut);font-size:11px;font-family:inherit}
 @media(max-width:1000px){.s8,.s4,.s6{grid-column:span 12}.kpi{grid-column:span 6}}
 @media(max-width:560px){.wrap{padding:14px 14px 50px}.kpi .v{font-size:26px}.bar{padding:12px}.seg{width:100%}.seg button{flex:1;padding:8px 4px}.g{flex:1 1 100%}.dts input{flex:1;min-width:0}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
@@ -92,7 +92,10 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
 (function () {
   const $ = (id) => document.getElementById(id);
   const ROT = { carregamento: "Carregamento", picking: "Picking", empurrada: "Empurrada", estoque: "Estoque", mariamole: "Maria Mole", retorno: "Retorno de Rota" };
-  const COR = { carregamento: "#5b8def", picking: "#9b7cf0", empurrada: "#e5a62e", estoque: "#3fb0a0", mariamole: "#e86aa5", retorno: "#e5645a" };
+  let COR = { carregamento: "#8a8a90", picking: "#6a6a70", empurrada: "#c8f43a", estoque: "#505055", mariamole: "#3d3d41", retorno: "#303033" };
+  const GRIS = ["#8a8a90", "#6a6a70", "#505055", "#3d3d41", "#303033", "#2a2a2d"];
+  // a área que mais quebra leva o destaque; as outras ficam em degraus de cinza
+  function pintar(F) { const o = {}; ORDEM.map((a) => [a, F.filter((x) => x.origem === a).reduce((t, x) => t + val(x), 0)]).sort((a, b) => b[1] - a[1]).forEach((x, i) => { o[x[0]] = i === 0 ? "#c8f43a" : GRIS[i - 1]; }); COR = o; }
   const ORDEM = ["carregamento", "picking", "empurrada", "estoque", "mariamole", "retorno"];
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const p2 = (n) => String(n).padStart(2, "0"), ymd = (d) => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
@@ -170,7 +173,7 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
     chaves.forEach((k, i) => {
       const o = m.get(k), x = L + i * bw + (bw - larg) / 2; let y = T + ih;
       const nome = porMes ? k.slice(5) + "/" + k.slice(2, 4) : k.slice(8) + "/" + k.slice(5, 7);
-      ORDEM.forEach((a) => { const h = (o[a] / topoY) * ih; if (h > 0) { y -= h; s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + larg.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + COR[a] + '"><title>' + nome + " · " + ROT[a] + ": " + o[a] + " cx</title></rect>"; } });
+      ORDEM.forEach((a) => { const h = (o[a] / topoY) * ih; if (h > 0) { y -= h; s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + larg.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + COR[a] + '"><title>' + nome + " · " + ROT[a] + ": " + o[a] + " " + UN() + "</title></rect>"; } });
       if (i % cada === 0) s += '<text x="' + (x + larg / 2) + '" y="' + (H - 7) + '" text-anchor="middle">' + nome + "</text>";
     });
     return s + "</svg>";
@@ -181,6 +184,7 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
     document.querySelectorAll("#medida button").forEach((b) => b.classList.toggle("on", b.dataset.m === MED));
     document.querySelectorAll("#areas button").forEach((b) => b.classList.toggle("on", b.dataset.a === filtro.area));
     const F = aplica(dados), P = aplica(anterior), tot = soma(F), totP = soma(P);
+    pintar(F);
     $("resumo").textContent = br($("de").value) + " a " + br($("ate").value) + " · " + num(F.length) + " lançamento" + (F.length === 1 ? "" : "s");
     if (!dados.length) { $("dash").innerHTML = '<div class="card"><div class="vazio">Nenhuma quebra registrada neste período.</div></div>'; return; }
 
@@ -253,5 +257,6 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
   atalho("mes");
 })();
 </script>
+<script src="ic.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070d24">
+<meta name="theme-color" content="#141415">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <title>Quebras (B.O)</title>
@@ -12,9 +12,9 @@
 <style>
 .wrap{max-width:1000px}
 .seg{display:flex;gap:6px;margin:14px 0}
-.seg button{flex:1;padding:11px 8px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:14px;font-weight:600}
+.seg button{flex:1;padding:11px 8px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:14px;font-weight:500}
 .seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
-.seg b{display:inline-block;margin-left:4px;min-width:20px;padding:0 6px;border-radius:10px;background:#d93025;color:#fff;font-size:12px;line-height:20px}
+.seg b{display:inline-block;margin-left:4px;min-width:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:var(--accent-t);font-size:12px;line-height:20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .bo{display:flex;flex-direction:column;text-align:left;border:1px solid var(--border);border-radius:14px;background:var(--callout);color:var(--text);font:inherit;padding:0;overflow:hidden;cursor:pointer}
 .bo.pend{border-color:var(--accent)}
@@ -22,9 +22,9 @@
 .bo .ft .nf{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;border-radius:10px;padding:2px 8px;font-size:12px}
 .bo .tx{padding:12px 14px}
 .bo .l1{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.chip{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;border:1px solid var(--border)}
-.chip.p{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}.chip.l{background:#1d5e3a;border-color:#1d5e3a;color:#fff}
-.bo .t{font-size:17px;font-weight:700;margin:8px 0 2px}.bo small{color:var(--muted);display:block;font-size:13px}
+.chip{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:500;border:1px solid var(--border)}
+.chip.p{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}.chip.l{background:var(--card2);border-color:var(--border);color:var(--green-t)}
+.bo .t{font-size:17px;font-weight:500;margin:8px 0 2px}.bo small{color:var(--muted);display:block;font-size:13px}
 .vazio{color:var(--muted);text-align:center;padding:40px 10px}
 #det{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);overflow:auto;padding:max(12px,env(safe-area-inset-top)) 12px 24px}
 #det .box{max-width:620px;margin:0 auto;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:16px}
@@ -33,7 +33,7 @@
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--callout);color:var(--text);font-size:18px;flex:none}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
 .gal a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--border)}.gal img{width:100%;height:100%;object-fit:cover;display:block}
-table{width:100%;border-collapse:collapse;margin:6px 0 4px}td,th{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}td.n,th.n{text-align:right;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:6px 0 4px}td,th{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}th{color:var(--muted);font-weight:500;font-size:12px;}td.n,th.n{text-align:right;font-weight:500}
 .info{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:10px 0}.info span{color:var(--muted)}
 .acoes{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 </style>
@@ -110,5 +110,6 @@ table{width:100%;border-collapse:collapse;margin:6px 0 4px}td,th{padding:9px 6px
   carregar();
 })();
 </script>
+<script src="ic.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Estilos extras usados pelas páginas de conteúdo (junto com ocorr.css) */
 :root{--code-text:#ff8a80;--orange:#47331f;--orange-t:#f1c79b;--purple:#3a2f4a;--purple-t:#d3bfee}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-h3{font-size:19px;margin:22px 0 6px;font-weight:600}
+h3{font-size:19px;margin:22px 0 6px;font-weight:500}
 ul,ol{padding-left:22px}
 .menu.cols{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 .callout .ci{font-size:20px;line-height:1.4}
@@ -11,7 +11,7 @@ ul,ol{padding-left:22px}
 .topbar{display:flex;gap:8px;align-items:center;margin:8px 0 4px;flex-wrap:wrap}
 .search{flex:1;min-width:200px;border:1px solid var(--border);border-radius:8px;padding:12px 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--text)}
 .search:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.btn.on{background:var(--bg-hover);font-weight:600}
+.btn.on{background:var(--bg-hover);font-weight:500}
 .tag{display:inline-block;padding:0 6px;border-radius:3px;font-size:12px;line-height:20px;margin-right:4px;white-space:nowrap}
 .t-retorno{background:var(--orange);color:var(--orange-t)}
 .t-puxada{background:var(--blue);color:var(--blue-t)}
@@ -32,7 +32,7 @@ code,.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;back
 .steps li{counter-increment:s;display:flex;gap:10px;padding:6px 0;align-items:flex-start}
 .steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--code-bg);font-size:12px;display:grid;place-items:center;margin-top:2px}
 details{border-radius:8px;margin:6px 0;border:1px solid var(--border)}
-details>summary{cursor:pointer;list-style:none;padding:12px 14px;border-radius:8px;font-weight:600;display:flex;align-items:center;gap:8px}
+details>summary{cursor:pointer;list-style:none;padding:12px 14px;border-radius:8px;font-weight:500;display:flex;align-items:center;gap:8px}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸";color:var(--muted);transition:transform .12s;display:inline-block;width:14px;flex:none}
 details[open]>summary::before{transform:rotate(90deg)}
@@ -63,7 +63,7 @@ details .body{padding:4px 14px 12px 36px}
 .mbox h2{margin:0 0 12px;font-size:20px}
 @media (min-width:640px){.modal{align-items:center}.mbox{border-radius:16px}}
 
-.dotnovo{display:inline-block;min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:999px;background:#d93025;color:#fff;font-size:12px;font-weight:700;text-align:center;margin-left:8px;vertical-align:middle}
+.dotnovo{display:inline-block;min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:999px;background:#d93025;color:#fff;font-size:12px;font-weight:500;text-align:center;margin-left:8px;vertical-align:middle}
 [data-rec-badge].dotnovo{background:#d93025}
 
 .sino{position:relative;text-decoration:none;display:inline-flex;align-items:center}

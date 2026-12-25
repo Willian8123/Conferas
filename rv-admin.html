@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070d24">
+<meta name="theme-color" content="#141415">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -220,7 +220,7 @@
     if (!m) {
       m = document.createElement("div"); m.id = "senhaMod"; m.className = "fmodal";
       m.innerHTML = '<div class="fbox" role="dialog" aria-modal="true"><h2>🔑 Nova senha</h2><p id="smQuem" style="margin:0"></p>' +
-        '<div class="senha" id="smSenha" style="font-size:30px;font-weight:700;letter-spacing:1px;padding:14px;border:2px dashed var(--border);border-radius:12px;user-select:all;overflow-wrap:anywhere"></div>' +
+        '<div class="senha" id="smSenha" style="font-size:30px;font-weight:500;padding:14px;border:2px dashed var(--border);border-radius:12px;user-select:all;overflow-wrap:anywhere"></div>' +
         '<p class="fmsg" id="smMsg">Anote ou copie agora: ela não fica salva em lugar nenhum.</p>' +
         '<button class="btn primary full" id="smCopiar" type="button">📋 Copiar senha</button>' +
         '<button class="btn full" id="smOk" type="button">Já anotei</button></div>';
@@ -505,5 +505,6 @@
   if (RV.logado()) abrir(); else login();
 })();
 </script>
+<script src="ic.js"></script>
 </body>
 </html>

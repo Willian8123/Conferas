@@ -6,22 +6,22 @@
 .rvsmall{font-size:13px;color:var(--muted)}
 .rvmeses{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
 .rvmes{flex:none;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
-.rvmes.on{background:var(--accent);border-color:var(--accent);color:var(--accent-t);font-weight:700}
-.rvhero{background:var(--blue);color:var(--blue-t);border-radius:14px;padding:20px 18px;margin:8px 0}
-.rvhl{font-size:14px;font-weight:600;opacity:.85}
-.rvval{font-size:44px;line-height:1.1;font-weight:700;margin:6px 0 4px;letter-spacing:-.5px}
+.rvmes.on{background:var(--accent);border-color:var(--accent);color:var(--accent-t);font-weight:500}
+.rvhero{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:16px;padding:20px 18px;margin:8px 0}
+.rvhl{font-size:14px;font-weight:500;opacity:.85}
+.rvval{font-size:44px;line-height:1.1;font-weight:500;margin:6px 0 4px;}
 .rvdif{font-size:14px;opacity:.9}
 .rvdif.up{color:var(--green-t)}.rvdif.down{color:var(--red-t)}
 .rvcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .rvcard{border:1px solid var(--border);border-radius:12px;padding:14px;border-top:4px solid var(--ok)}
 .rvcard.warn{border-top-color:var(--warn)}.rvcard.bad{border-top-color:var(--bad)}
-.rvct{font-size:14px;color:var(--muted);font-weight:600}
-.rvcv{font-size:30px;font-weight:700;margin:2px 0 8px}
+.rvct{font-size:14px;color:var(--muted);font-weight:500}
+.rvcv{font-size:30px;font-weight:500;margin:2px 0 8px}
 .rvbar{height:8px;border-radius:99px;background:var(--code-bg);overflow:hidden}
 .rvbar i{display:block;height:100%;background:var(--ok);border-radius:99px}
 .rvcard.warn .rvbar i{background:var(--warn)}.rvcard.bad .rvbar i{background:var(--bad)}
 .rvcm{font-size:13px;color:var(--muted);margin-top:8px}
-.rvcs{font-size:14px;font-weight:600;margin-top:2px;color:var(--ok)}
+.rvcs{font-size:14px;font-weight:500;margin-top:2px;color:var(--ok)}
 .rvcard.warn .rvcs{color:var(--warn)}.rvcard.bad .rvcs{color:var(--bad)}
 .rvcomp .neg{color:var(--bad)}
 .rvcomp .tot{background:var(--callout)}
@@ -31,14 +31,14 @@
 .rvbc i{display:block;width:70%;max-width:46px;background:var(--code-bg);border-radius:6px 6px 2px 2px;transition:background .15s}
 .rvb.on .rvbc i{background:var(--accent)}
 .rvbv{font-size:11px;color:var(--muted);white-space:nowrap}
-.rvb.on .rvbv{color:var(--text);font-weight:600}
+.rvb.on .rvbv{color:var(--text);font-weight:500}
 .rvbl{font-size:12px;color:var(--muted)}
 .rvfoot{font-size:13px;color:var(--muted);margin:22px 0 4px}
 .hidden{display:none!important}
 /* administrador */
 .tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--border);margin:14px 0 6px;padding-bottom:0}
 .tab{flex:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:15px;padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-.tab.on{color:var(--text);font-weight:600;border-bottom-color:var(--text)}
+.tab.on{color:var(--text);font-weight:500;border-bottom-color:var(--text)}
 .mini{font-size:13px;padding:6px 10px}
 .li .t span{display:block;font-size:13px;color:var(--muted)}
 .cfgrow{display:grid;grid-template-columns:1.2fr 1fr 1fr auto auto;gap:6px;align-items:end;margin:8px 0}
@@ -53,7 +53,7 @@
 .quem{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;padding:8px 8px 8px 14px;margin:0 0 14px;font-size:15px;color:var(--muted)}
 .quem b{color:var(--text)}
 .portas{display:grid;gap:12px;margin:6px 0}
-.porta{display:flex;gap:16px;align-items:center;padding:22px 18px;background:var(--callout);border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);transition:background .1s}
+.porta{display:flex;gap:16px;align-items:center;padding:20px 16px;background:var(--callout);border:1px solid var(--border);border-radius:16px;text-decoration:none;color:var(--text);transition:background .1s}
 .porta:hover,.porta:active{background:var(--bg-hover)}
 .porta .pi{font-size:40px;line-height:1;flex:none;width:56px;height:56px;display:grid;place-items:center}
 .porta .pi img{max-width:56px;max-height:56px;object-fit:contain}
@@ -72,20 +72,15 @@
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin:10px 0 16px}
 .hero .ico{margin:14px 0}
-.hero-glow{position:absolute;top:-30px;left:50%;width:min(300px,80vw);aspect-ratio:1;pointer-events:none;transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(circle,rgba(255,175,16,.16) 0%,rgba(255,175,16,.05) 45%,transparent 70%);filter:blur(10px);z-index:0;animation:brilho 5s ease-in-out infinite}
-.hero-logo{position:relative;z-index:1;display:block;width:min(330px,80vw);height:auto;margin:0 auto;
-  filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));animation:heroEntra .8s cubic-bezier(.2,.8,.2,1) both,heroFlutua 6s ease-in-out .9s infinite}
-.hero-sub{position:relative;z-index:1;margin:8px 0 0;color:var(--muted);font-size:15px;letter-spacing:.3px}
+.hero-logo{position:relative;display:block;width:min(330px,80vw);height:auto;margin:0 auto}
+.hero-sub{position:relative;z-index:1;margin:8px 0 0;color:var(--muted);font-size:15px;}
 /* cartões de marca: garrafa + degradê da cor da cerveja + gotinhas de condensação */
 .porta.marca{position:relative;overflow:hidden;min-height:112px;padding:14px 18px 14px 14px;border-color:var(--bc);
-  background:linear-gradient(105deg,var(--c1) 0%,var(--c2) 45%,var(--c3) 100%);color:#fff}
-.porta.marca::before{content:"";position:absolute;inset:0;background:url(gotas.webp) var(--gx,0%) var(--gy,0%)/480px 200px;mix-blend-mode:soft-light;opacity:.95;pointer-events:none;z-index:0}
+  background:var(--card);color:var(--text)}
 .porta.marca>*{position:relative;z-index:1}
-.porta.marca span,.porta.marca .go{color:rgba(255,255,255,.84)}
-.porta.marca b{text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.porta.marca span,.porta.marca .go{color:var(--muted)}
 .porta.marca .gar{flex:none;width:58px;height:112px;display:grid;place-items:center;margin-left:-2px}
-.porta.marca .gar img{height:104px;width:auto;transform:rotate(14deg);transform-origin:50% 92%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.porta.marca .gar img{height:104px;width:auto;transform:rotate(14deg);transform-origin:50% 92%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .porta.marca:active .gar img,.porta.marca.toque .gar img{transform:rotate(24deg) translateY(-3px)}
 .porta.brahma{--c1:#e4401b;--c2:#c92a17;--c3:#9c1c0e;--bc:#a8200f;--gx:0%;--gy:20%}
 .porta.bud{--c1:#a50f2a;--c2:#7d0b20;--c3:#45060f;--bc:#5c0a18;--gx:100%;--gy:60%}
@@ -93,13 +88,6 @@
 .porta.cero{--c1:#2584cc;--c2:#1b6cb2;--c3:#12497f;--bc:#17609c;--gx:70%;--gy:0%}
 .porta:not(.marca):hover,.porta:not(.marca):active{background:var(--bg-hover)}
 @media (prefers-reduced-motion:reduce){.porta.marca .gar img{transition:none}}
-.portas .porta{animation:portaSobe .55s cubic-bezier(.2,.8,.2,1) both}
-.portas .porta:nth-child(1){animation-delay:.15s}.portas .porta:nth-child(2){animation-delay:.25s}.portas .porta:nth-child(3){animation-delay:.35s}
-@keyframes heroEntra{from{opacity:0;transform:scale(.86) translateY(14px)}to{opacity:1;transform:none}}
-@keyframes heroFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes brilho{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
-@keyframes portaSobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.hero-logo,.hero-glow,.portas .porta{animation:none}}
 /* lista de pessoas (admin): nome e acessos em cima, botões embaixo */
 #listaFunc .li{row-gap:8px}
 #listaFunc .li .t{flex:1 1 100%}
@@ -107,7 +95,7 @@
 
 /* ===== foto de perfil ===== */
 .av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;vertical-align:middle;background:var(--bg-hover)}
-.av.ini{display:inline-grid;place-items:center;font-weight:700;font-size:15px;color:var(--muted);border:1px solid var(--border)}
+.av.ini{display:inline-grid;place-items:center;font-weight:500;font-size:15px;color:var(--muted);border:1px solid var(--border)}
 .av.grande{width:160px;height:160px;font-size:48px}
 .av.rvfoto{width:76px;height:76px;font-size:26px;border:2px solid var(--border)}
 .avbtn{position:relative;border:0;background:transparent;padding:0;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
